@@ -175,10 +175,10 @@ class AutoScan extends EventEmitter {
       return this._fail('map-not-visible', 'The map was not visible in the screenshots. Keep it open and try again.', { debugDir, reading });
     }
     const m = reading.match;
-    const summary = { seedId: m.seedId, mapType: m.mapType, nightlord: m.nightlord, exact: m.exact, margin: m.margin, top: m.top, slots: reading.slots, ms: reading.ms, debugDir };
+    const summary = { seedId: m.seedId, mapType: m.mapType, nightlord: m.nightlord, exact: m.exact, compared: m.compared, margin: m.margin, top: m.top, slots: reading.slots, ms: reading.ms, debugDir };
     if (!reading.ok) {
       return this._fail('low-confidence',
-        `Could not identify the seed confidently (best guess ${m.seedId}, ${m.exact}/27 slots matched). Make sure the whole map is visible and try again.${debugDir ? ' Details saved for troubleshooting.' : ''}`,
+        `Could not identify the seed confidently (best guess ${m.seedId}, ${m.exact}/${m.compared || 27} slots matched). Make sure the whole map is visible and try again.${debugDir ? ' Details saved for troubleshooting.' : ''}`,
         summary);
     }
 
@@ -186,7 +186,7 @@ class AutoScan extends EventEmitter {
       try { this.watcher.addReferenceFromFrame(found.frame); } catch (err) { console.warn('[autoScan] could not learn map look', err); }
     }
     if (this.watcher && this.watcher.markOpen) this.watcher.markOpen(); // so closing the map later hides the overlay
-    return { ok: true, message: `Seed ${m.seedId} found (${m.exact}/27 slots matched).`, ...summary };
+    return { ok: true, message: `Seed ${m.seedId} found (${m.exact}/${m.compared || 27} slots matched).`, ...summary };
   }
 
   /** Resolves with {frame, panel} once the map is on screen, or {reason}. */

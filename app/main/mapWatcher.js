@@ -24,7 +24,7 @@ const { createKeyStateProvider, vkFor } = require('./keyState');
 const { createScanGate } = require('../../src/core/scanGate');
 
 const DEFAULT_CONFIG = Object.freeze({
-  enabled: true,
+  enabled: false, // automatic in-game overlay: off by default (it is not reliable yet); the Overlay Options switch turns it on
   intervalMs: 500, // how often to look at the screen
   captureWidth: 640, // screenshot width used for analysis (small = cheap, less hitching)
   openThreshold: 0.85, // similarity needed to count as "map open"

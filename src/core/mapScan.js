@@ -1,8 +1,8 @@
 /**
  * mapScan.js  (pure logic, Node only: no Electron / DOM)
  *
- * Reads a screenshot of the in-game map and works out which icon sits on each of the
- * 27 slots. Steps:
+ * Reads a screenshot of the in-game map and works out which icon sits on each slot
+ * (27 on the Limveld maps, 10 visible ones on the Great Hollow). Steps:
  *
  *  1. toWork()     shrink the cropped map panel to a 512x512 working image
  *  2. align()      find which map type it is and how it is shifted/scaled by comparing the
@@ -34,9 +34,9 @@ const DEFAULTS = {
 const b64ToBytes = s => Uint8Array.from(Buffer.from(s, 'base64'));
 const familyOf = label => String(label).split('_')[0];
 
-function loadTemplates(json) {
+function decodeIcons(list) {
   const icons = {};
-  for (const [name, t] of Object.entries(json.icons)) {
+  for (const [name, t] of Object.entries(list || {})) {
     const px = b64ToBytes(t.rgba);
     const n = t.w * t.h;
     const r = new Float32Array(n), g = new Float32Array(n), b = new Float32Array(n), a = new Float32Array(n);
@@ -45,6 +45,11 @@ function loadTemplates(json) {
     }
     icons[name] = { name, w: t.w, h: t.h, r, g, b, a, family: familyOf(name) };
   }
+  return icons;
+}
+
+function loadTemplates(json) {
+  const icons = decodeIcons(json.icons);
   const maps = {};
   for (const [name, t] of Object.entries(json.maps)) {
     const px = b64ToBytes(t.lum);
@@ -52,7 +57,18 @@ function loadTemplates(json) {
     for (let i = 0; i < px.length; i++) lum[i] = px[i] / 255;
     maps[name] = { name, size: t.w, lum };
   }
-  return { icons, maps, cache: new Map() };
+  // Maps whose sites are drawn with their own art (the Great Hollow's underground forts, rises, ...): same label
+  // names, so seed matching is unchanged. Each gets a full template set (shared icons + overrides, own cache).
+  const byMap = {};
+  for (const [map, list] of Object.entries(json.mapIcons || {})) {
+    byMap[map] = { icons: { ...icons, ...decodeIcons(list) }, maps, cache: new Map() };
+  }
+  return { icons, maps, cache: new Map(), byMap };
+}
+
+/** The template set to read a given map with. */
+function templatesFor(templates, mapName) {
+  return (templates.byMap && templates.byMap[mapName]) || templates;
 }
 
 /** Box-average a single plane from (sw x sh) to (dw x dh). */
@@ -522,7 +538,27 @@ function checkMapOpen(frame, templates, options = {}) {
   return { open: a.score >= opts.minMapScore, score: round(a.score), map: a.map, align: a };
 }
 
-/** Classify every slot of ONE screenshot. */
+/**
+ * The slots that belong to one map. Slots tagged with "map" (the Great Hollow has its own layout) belong only
+ * to that map; untagged slots (Limveld's 27) belong to every map that has no slots of its own.
+ * scanOnly: leave out slots on a lower map layer, which the map does not draw by default.
+ */
+function slotsForMap(slots, mapName, { scanOnly = false } = {}) {
+  const own = new Set((slots || []).filter(s => s.map).map(s => s.map));
+  return (slots || []).filter(s => {
+    if (s.id === 'nightlord') return true;
+    if (scanOnly && s.layer === 'lower') return false;
+    return own.has(mapName) ? s.map === mapName : !s.map;
+  });
+}
+
+/** Seeds that can be on the given map's slot layout (Great Hollow seeds vs the Limveld maps). */
+function seedsForMap(seeds, slots, mapName) {
+  const own = new Set((slots || []).filter(s => s.map).map(s => s.map));
+  return (seeds || []).filter(seed => (own.has(mapName) ? seed.map_type === mapName : !own.has(seed.map_type)));
+}
+
+/** Classify every slot of ONE screenshot (only the slots of the map it shows). */
 function classifyFrame(frame, templates, slots, options = {}) {
   const opts = { ...DEFAULTS, ...options };
   const work = toWork(frame);
@@ -531,11 +567,12 @@ function classifyFrame(frame, templates, slots, options = {}) {
   if (!result.open) return result;
   const N = work.n;
   const nominalT = Math.max(12, Math.round(N * a.s * ICON_FRACTION));
-  for (const slot of slots) {
+  const tpl = templatesFor(templates, a.map);
+  for (const slot of slotsForMap(slots, a.map, { scanOnly: true })) {
     if (slot.id === 'nightlord') continue;
     const u = 0.5 + a.s * (slot.x / 1000 - 0.5) + a.tx;
     const v = 0.5 + a.s * (slot.y / 1000 - 0.5) + a.ty;
-    result.slots[slot.id] = classifySlot(work, { x: Math.round(u * N), y: Math.round(v * N) }, nominalT, templates, opts);
+    result.slots[slot.id] = classifySlot(work, { x: Math.round(u * N), y: Math.round(v * N) }, nominalT, tpl, opts);
   }
   return result;
 }
@@ -573,7 +610,7 @@ function fuse(results, options = {}) {
 }
 
 module.exports = {
-  WORK, DEFAULTS, loadTemplates, toWork, align, classifyFrame, checkMapOpen, fuse, familyOf,
+  WORK, DEFAULTS, loadTemplates, toWork, align, classifyFrame, checkMapOpen, fuse, familyOf, slotsForMap, seedsForMap,
   // exposed for tests
   _internals: { resizePlane, nccTransform, scaledTemplate, variantPrep, ringPrep, glowPrep, scoreRGB, scoreLum, rmseRGB },
 };

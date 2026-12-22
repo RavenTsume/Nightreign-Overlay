@@ -172,6 +172,7 @@ function createOverlay(display) {
     width,
     height,
     frame: false,
+    show: false, // hidden until shown by hand or by the automatic overlay (off by default)
     transparent: true,
     resizable: false,
     movable: false,

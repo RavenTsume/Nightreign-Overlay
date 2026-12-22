@@ -162,7 +162,7 @@
           );
           if (part.ok) {
             scanLine.textContent =
-              `Not sure about this one (best guess: seed ${r.seedId}, ${r.exact}/27 slots matched). ` +
+              `Not sure about this one (best guess: seed ${r.seedId}, ${r.exact}/${r.compared || 27} slots matched). ` +
               `I filled in the ${part.filled} slots I recognised. Click the map to correct or add the rest.`;
           }
         }

@@ -15,6 +15,12 @@ test('two monitors -> borderless on the one that is not the primary', () => {
   const p = chooseFinderPlacement([disp(1, 0, 0, 2560, 1440), disp(2, 2560, 0, 1920, 1080)], 1);
   assert.deepStrictEqual(p, { mode: 'borderless', displayId: 2, bounds: { x: 2560, y: 0, width: 1920, height: 1080 } });
 });
+test('windowed borderless: fills the second monitor’s work area, so its taskbar stays visible', () => {
+  const second = { id: 2, bounds: { x: 2560, y: 0, width: 1920, height: 1080 }, workArea: { x: 2560, y: 0, width: 1920, height: 1032 } };
+  const p = chooseFinderPlacement([disp(1, 0, 0, 2560, 1440), second], 1);
+  assert.deepStrictEqual(p.bounds, { x: 2560, y: 0, width: 1920, height: 1032 });
+  assert.ok(!samePlacement(p, chooseFinderPlacement([disp(1, 0, 0, 2560, 1440), disp(2, 2560, 0, 1920, 1080)], 1)), 'a taskbar change moves the window');
+});
 test('works whichever side the second monitor is on (negative coordinates) and whichever is primary', () => {
   const left = chooseFinderPlacement([disp(1, 0, 0, 2560, 1440), disp(2, -1920, 120, 1920, 1080)], 1);
   assert.strictEqual(left.displayId, 2); assert.strictEqual(left.bounds.x, -1920);

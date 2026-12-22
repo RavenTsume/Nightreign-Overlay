@@ -38,12 +38,17 @@ class MapWatcher extends RealMapWatcher {
 }
 
 // ---- helpers ----------------------------------------------------------------
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'mapwatcher-'));
+// the automatic overlay is off by default; these tests are about a watcher that is switched on
+const tmp = () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'mapwatcher-')); fs.writeFileSync(path.join(d, 'autodetect.json'), '{"enabled": true}'); return d; };
 const events = w => { const log = []; ['open', 'close'].forEach(e => w.on(e, () => log.push(e))); return log; };
 let passed = 0;
 const test = async (name, fn) => { await fn(); passed++; console.log('  ok  -', name); };
 
 (async () => {
+  await test('a fresh install has the automatic overlay switched OFF', async () => {
+    const w = new MapWatcher({ configDir: fs.mkdtempSync(path.join(os.tmpdir(), 'mapwatcher-')) });
+    assert.strictEqual(w.cfg.enabled, false); assert.strictEqual(w.getState().enabled, false);
+  });
   await test('uncalibrated: never opens, reports 0 references', async () => {
     const w = new MapWatcher({ configDir: tmp() });
     const log = events(w);
@@ -345,7 +350,7 @@ const test = async (name, fn) => { await fn(); passed++; console.log('  ok  -', 
 
   await test("config trigger 'always' scans continuously even when a key reader exists", async () => {
     const d = tmp();
-    fs.writeFileSync(path.join(d, 'autodetect.json'), JSON.stringify({ trigger: 'always' }));
+    fs.writeFileSync(path.join(d, 'autodetect.json'), JSON.stringify({ enabled: true, trigger: 'always' }));
     const w = new MapWatcher({ configDir: d, keyProvider: { isDown: () => false } });
     currentFrame = mapFrame(W, H); await w.calibrate({ delayMs: 0 });
     captureCalls = 0; await w._tick();

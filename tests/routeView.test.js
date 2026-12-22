@@ -28,6 +28,7 @@ function fakeEl(tag) {
   e.replaceChildren = () => { e.children.length = 0; };
   e.addEventListener = (type, fn) => { e.listeners[type] = fn; };
   e.fire = type => e.listeners[type] && e.listeners[type]();
+  e.attrs = {}; e.setAttribute = (k, v) => { e.attrs[k] = String(v); };
   if (tag === 'canvas') { const ctx = fakeCtx(); e.ctx = ctx; e.getContext = () => ctx; }
   return e;
 }
@@ -179,6 +180,78 @@ const reset = () => Object.keys(store).forEach(k => delete store[k]);
     assert.ok(main.ctx.ops.slice(main.ctx.ops.map(o => o.op).lastIndexOf('clearRect')).every(o => o.op !== 'fillText'), 'nothing drawn after clearing');
     store.finder_showRoutes = 'true'; await r.view.refresh();
     assert.strictEqual(panelOf(r).hidden, false); assert.ok(cardsOf(r).length >= 2);
+  });
+
+  await test('toggle: the × on the panel turns routes off (saved, buttons told); setEnabled(true) brings them back', async () => {
+    const toggles = [];
+    const host = fakeEl('div'), wrapper = fakeEl('div');
+    const view = createRouteView({
+      doc, state: { current: { mapPixelSize: 700, activeMapType: 'Default' } }, routing, storage, getHost: () => host, getWrapper: () => wrapper,
+      getMapImage: () => ({ complete: true }), getPoiPos: id => pois.get(id), loadRuneTable: async () => runeJson, dpr: () => 1,
+      resize: () => {}, schedule: fn => fn(), onToggle: on => toggles.push(on),
+    });
+    await view.setSeed(SEED);
+    const panel = host.children.find(c => c.id === 'routePanel');
+    const hide = panel.children.find(c => c.className === 'route-head').children.find(c => c.className === 'route-hide');
+    assert.strictEqual(view.isEnabled(), true);
+    await hide.listeners.click();
+    assert.strictEqual(store.finder_showRoutes, 'false'); assert.strictEqual(view.isEnabled(), false);
+    assert.strictEqual(panel.hidden, true); assert.deepStrictEqual(toggles, [false]);
+    await view.setEnabled(true);
+    assert.strictEqual(store.finder_showRoutes, 'true'); assert.strictEqual(panel.hidden, false); assert.deepStrictEqual(toggles, [false, true]);
+    // turned off with no seed shown: nothing to plan, stays hidden; the next seed respects the setting
+    view.clear(); await view.setEnabled(false); await view.setSeed(SEED);
+    assert.strictEqual(panel.hidden, true);
+  });
+
+  await test('own route: clicking bosses on the map adds them in order, clicking again removes them', async () => {
+    const r = rig({ size: 700 }); await r.view.setSeed(SEED);
+    const main = r.wrapper.children.find(c => c.id === 'routeLayer');
+    assert.strictEqual(main.style.pointerEvents, 'none', 'map clicks pass through until picking starts');
+    r.view.setPicking(true);
+    assert.strictEqual(main.style.pointerEvents, 'auto');
+    // no picks yet: a clean map, only spawn and arenas
+    assert.strictEqual(r.view.plans[0].kind, 'manual'); assert.strictEqual(r.view.plans[0].days.every(d => d.stops.length === 0), true);
+    const plan0 = r.view.result.plans[0];
+    const [a, b, c] = plan0.days[0].stops;
+    const click = n => main.listeners.click({ offsetX: n.pos[0] * 700 + 3, offsetY: n.pos[1] * 700 - 2 });
+    click(b); click(a); click(c);
+    assert.deepStrictEqual(r.view.picks, [b.id, a.id, c.id], 'the order of the clicks');
+    const mine = r.view.plans[0];
+    assert.strictEqual(mine.label, 'Your route');
+    const own = mine.days.flatMap(d => d.stops).filter(s => s.manual).map(s => s.id);
+    assert.deepStrictEqual(own, [b.id, a.id, c.id], 'own stops stay in the player\'s order');
+    click(a); // again: removed
+    assert.deepStrictEqual(r.view.picks, [b.id, c.id]);
+    // the list in the panel shows them, each with a remove button
+    const list = panelOf(r).children.find(x => x.className === 'route-manual').children.find(x => x.className === 'route-picks');
+    assert.strictEqual(list.children.length, 2);
+    list.children[0].children[1].listeners.click();
+    assert.deepStrictEqual(r.view.picks, [c.id]);
+  });
+
+  await test('own route: the planner fills the rest of the day (marked as added); "Nothing" keeps only my stops', async () => {
+    const r = rig({ size: 700 }); await r.view.setSeed(SEED);
+    r.view.setPicking(true);
+    const target = r.view.result.plans[0].days[1].stops[0];
+    r.wrapper.children.find(c => c.id === 'routeLayer').listeners.click({ offsetX: target.pos[0] * 700, offsetY: target.pos[1] * 700 });
+    const filled = r.view.plans[0];
+    const all = filled.days.flatMap(d => d.stops);
+    assert.ok(all.some(s => s.manual === false), 'extra stops were added');
+    assert.strictEqual(all.filter(s => s.manual).length, 1);
+    const fill = panelOf(r).children.find(x => x.className === 'route-manual').children.find(x => x.className === 'route-row').children[1];
+    fill.value = 'none'; fill.listeners.change();
+    assert.strictEqual(JSON.parse(store.finder_route_settings).fill, 'none');
+    assert.deepStrictEqual(r.view.plans[0].days.flatMap(d => d.stops).map(s => s.id), [target.id]);
+    assert.ok(r.view.plans[0].totalRunes < filled.totalRunes);
+    // the suggestions are still there below the player's route
+    assert.strictEqual(r.view.plans.length, r.view.result.plans.length + 1);
+    // done picking: clicks pass through again, the route stays; a new seed starts over
+    r.view.setPicking(false);
+    assert.strictEqual(r.wrapper.children.find(c => c.id === 'routeLayer').style.pointerEvents, 'none');
+    assert.strictEqual(r.view.plans[0].kind, 'manual');
+    await r.view.setSeed(seeds[41]);
+    assert.deepStrictEqual(r.view.picks, []); assert.notStrictEqual(r.view.plans[0].kind, 'manual');
   });
 
   await test('clear() hides the panel and the route; a slow older plan can never show up after a newer seed or a clear', async () => {

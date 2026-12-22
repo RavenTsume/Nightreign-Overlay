@@ -6,7 +6,8 @@
   const MAP_MAX_SIZE = 1500;
   const ICON_SCALE_RATIO = 1 / 14;
 
-  const SLOT_ID_RANGE = Array.from({ length: 27 }, (_, index) =>
+  // 01-27: the Limveld maps, 28-40: the Great Hollow (its own layout, see coordsXY.json "map")
+  const SLOT_ID_RANGE = Array.from({ length: 40 }, (_, index) =>
     String(index + 1).padStart(2, '0')
   );
 
@@ -16,10 +17,16 @@
     'spawn',
     'church_spawn',
     'fort',
+    'fort_blight',
+    'fort_fire',
+    'fort_holy',
     'fort_magic',
     'greatchurch',
+    'greatchurch_electric',
     'greatchurch_fire',
+    'greatchurch_frostbite',
     'greatchurch_holy',
+    'greatchurch_sleep',
     'mainencampment',
     'mainencampment_electric',
     'mainencampment_fire',
@@ -56,6 +63,9 @@
     Fulghor: buildIconPath('nightlordIcons', 'Fulghor'),
     Caligo: buildIconPath('nightlordIcons', 'Caligo'),
     Heolstor: buildIconPath('nightlordIcons', 'Heolstor'),
+    // DLC Nightlords: no icon artwork yet, so they use the neutral placeholder until one is added
+    Harmonia: buildIconPath('buildingIcons', 'empty'),
+    Straghess: buildIconPath('buildingIcons', 'empty'),
   };
 
   const DEFAULT_MAP_THUMB_ORDER = [
@@ -64,6 +74,7 @@
     'Crater',
     'Rotted Woods',
     'Noklateo, the Shrouded City',
+    'Great Hollow',
   ];
 
   const disabledSlotsByMap = {

@@ -33,7 +33,9 @@ function run({ job, templatesJson, seedsJson, slotsJson }) {
     return { ok: false, reason: 'map-not-visible', mapOpen: false, align: alignInfo, ms: Date.now() - t0 };
   }
   const slotsFused = scan.fuse(opened, job.options);
-  const match = matchSeeds(slotsFused, JSON.parse(seedsJson), job.match);
+  // only seeds of the same slot layout can match (Great Hollow seeds vs the Limveld maps)
+  const seeds = scan.seedsForMap(JSON.parse(seedsJson), slots, align.map);
+  const match = matchSeeds(slotsFused, seeds, job.match);
   return { ok: match.ok, reason: match.ok ? null : 'low-confidence', mapOpen: true, align: alignInfo, slots: slotsFused, match, framesUsed: opened.length, ms: Date.now() - t0 };
 }
 

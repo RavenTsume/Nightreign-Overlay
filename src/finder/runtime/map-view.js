@@ -34,6 +34,10 @@
         const el = document.createElement('div');
         el.classList.add('slot-icon');
         el.dataset.slotId = slotId;
+        if (coord.layer === 'lower') {
+          el.classList.add('lower-layer'); // not drawn on the in-game map's default layer: the scan cannot see it
+          el.title = `${coord.label || 'Slot'} (lower map layer)`;
+        } else if (coord.label) el.title = coord.label;
         const img = document.createElement('img');
         img.src =
           slotId === 'nightlord'
@@ -100,16 +104,21 @@
 
       hideShiftingEarthThumbs();
       if (dom.mapImage) dom.mapImage.src = mapBackgroundByType[activeMapType] || '';
+      // maps with a layout of their own (Great Hollow) show only their slots; the Limveld maps share slots 01-27
+      const mapsWithOwnSlots = new Set(slotCoords.filter(c => c.map).map(c => c.map));
+      const ownLayout = mapsWithOwnSlots.has(activeMapType);
       for (const coord of slotCoords) {
         const slotId = coord.id;
         const el = slotElementById.get(slotId);
         if (!el) continue;
 
         const disabledSet = disabledSlotsByMap?.[activeMapType];
+        const otherLayout = slotId !== 'nightlord' && (ownLayout ? coord.map !== activeMapType : !!coord.map);
         if (
-          slotId !== 'nightlord' &&
-          disabledSet instanceof Set &&
-          disabledSet.has(Number(slotId))
+          otherLayout ||
+          (slotId !== 'nightlord' &&
+            disabledSet instanceof Set &&
+            disabledSet.has(Number(slotId)))
         ) {
           el.style.display = 'none';
           continue;

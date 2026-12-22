@@ -25,7 +25,8 @@ function composePanel({ map = 'Default', size = 512, s = 1, tx = 0, ty = 0, icon
   }
   const T = Math.round(size * s * iconScale / 14);
   for (const [slotId, name] of Object.entries(placements)) {
-    const sl = slots.find(x => x.id === slotId), ic = templatesJson.icons[name], px = b64(ic.rgba);
+    // the game draws some maps' sites with their own art (Great Hollow): use that map's icon when there is one
+    const sl = slots.find(x => x.id === slotId), ic = templatesJson.mapIcons?.[map]?.[name] || templatesJson.icons[name], px = b64(ic.rgba);
     const cx = (0.5 + s * (sl.x / 1000 - 0.5) + tx) * size, cy = (0.5 + s * (sl.y / 1000 - 0.5) + ty) * size;
     for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
       const sx = Math.min(ic.w - 1, Math.floor((x + 0.5) * ic.w / T)), sy = Math.min(ic.h - 1, Math.floor((y + 0.5) * ic.h / T));

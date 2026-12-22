@@ -174,6 +174,10 @@
         });
       }
     }
+    // a map spot listed twice (layout 80 repeats its field bosses; two DLC layouts put two sites on POI 108) is one stop
+    const firstOf = new Map();
+    nodes.forEach((x, i) => { if (!firstOf.has(x.id)) firstOf.set(x.id, i); });
+    for (let i = nodes.length - 1; i >= 0; i--) if (firstOf.get(nodes[i].id) !== i) nodes.splice(i, 1);
     nodes.sort((a, b) => b.baseRunes - a.baseRunes);
     const kept = nodes.slice(0, s.maxNodes);
 
@@ -205,7 +209,7 @@
   const withBit = (mask, i) => (i < 26 ? { lo: mask.lo | (1 << i), hi: mask.hi } : { lo: mask.lo, hi: mask.hi | (1 << (i - 26)) });
   const maskKey = m => m.hi * 67108864 + m.lo;
 
-  function searchDay(problem, day, startPos, blocked, mode) {
+  function searchDay(problem, day, startPos, blocked, mode, startT) {
     const s = problem.settings;
     const arena = problem.nights[day];
     const nodes = problem.nodes;
@@ -221,7 +225,8 @@
     const inside = nodes.map(x => (t, extra) => distUV(x.pos, arenaPos) <= circleRadius(t, s) - s.circle.margin - (extra || 0));
     const score = st => st.runes - w.time * st.t - w.risk * st.risk;
 
-    const root = { mask: { lo: 0, hi: 0 }, last: -1, t: s.startDelay, runes: 0, risk: 0, prev: null, node: -1, depth: 0 };
+    const t0 = startT ?? s.startDelay; // a manual route continues from where the player's own stops end
+    const root = { mask: { lo: 0, hi: 0 }, last: -1, t: t0, runes: 0, risk: 0, prev: null, node: -1, depth: 0 };
     root.score = score(root);
     const pool = [root];
     let layer = [root];
@@ -256,10 +261,10 @@
       best.push(st);
       if (best.length >= s.perMode) break;
     }
-    return best.map(st => finishDay(problem, day, startPos, st, arenaPos, inv, limit));
+    return best.map(st => finishDay(problem, day, startPos, st, arenaPos, inv, limit, t0));
   }
 
-  function finishDay(problem, day, startPos, st, arenaPos, inv, limit) {
+  function finishDay(problem, day, startPos, st, arenaPos, inv, limit, t0) {
     const s = problem.settings;
     const chain = [];
     for (let c = st; c && c.node >= 0; c = c.prev) chain.push(c);
@@ -269,7 +274,7 @@
       return { ...node, arrive: round(c.arrive), leave: round(c.t) };
     });
     const lastPos = stops.length ? stops[stops.length - 1].pos : startPos;
-    const arenaArrive = (stops.length ? chain[chain.length - 1].t : s.startDelay) + travelMinutes(lastPos, arenaPos, s);
+    const arenaArrive = (stops.length ? chain[chain.length - 1].t : t0 ?? s.startDelay) + travelMinutes(lastPos, arenaPos, s);
     const arena = problem.nights[day];
     const invasion = s.invasion[`day${day}`] ? { runes: Math.round(s.invasion.runes * s.runeMultiplier), minutes: s.invasion.minutes } : null;
     const stopRunes = stops.reduce((a, x) => a + x.runes, 0);
@@ -434,6 +439,97 @@
     return result;
   }
 
+  // ---- a route the player puts together by hand ---------------------------------------------------------------
+  const FILL_MODES = { yield: 'yield', fastest: 'quick', safe: 'safe', none: null };
+
+  /**
+   * The player's own stops, in the player's order; the planner only fills in the time that is left.
+   * Stops go on Day 1 while they still leave time to reach the Night 1 arena inside the circle; the first one that
+   * does not fit starts Day 2. A stop that fits neither day is left out and reported (never silently reordered).
+   * Afterwards each day continues from its last own stop with the best extra bosses for `fill`
+   * ('yield' = most runes, 'fastest', 'safe' = lowest risk, 'none' = nothing added).
+   * @param picks  node ids (problem.nodes[].id) in visiting order
+   */
+  function planManualRoute(problem, picks, opts = {}) {
+    const s = problem.settings;
+    const fillMode = FILL_MODES[opts.fill ?? 'yield'];
+    const result = { plan: null, dropped: [], dayBreak: null, notes: [] };
+    if (!problem.spawn || !problem.nights[1] || !problem.nights[2]) {
+      result.notes.push('This seed has no spawn point or night boss positions, so no route can be planned.');
+      return result;
+    }
+    const byId = new Map(problem.nodes.map((x, i) => [x.id, i]));
+    const order = (picks || []).filter((id, k, a) => byId.has(id) && a.indexOf(id) === k);
+    const starts = { 1: problem.spawn.pos, 2: s.day2Start === 'night1' ? problem.nights[1].pos : problem.spawn.pos };
+    const limitOf = d => s.dayMinutes - s.safetyMinutes - (s.invasion[`day${d}`] ? s.invasion.minutes : 0);
+    const fresh = d => ({ day: d, pos: starts[d], t: s.startDelay, risk: 0, stops: [] });
+
+    // walk the player's stops
+    const days = { 1: fresh(1), 2: fresh(2) };
+    let cur = days[1];
+    const tryAdd = (dayState, node) => {
+      const arena = problem.nights[dayState.day].pos;
+      const arrive = dayState.t + travelMinutes(dayState.pos, node.pos, s);
+      const finish = arrive + s.stopOverhead + node.fight;
+      if (finish + travelMinutes(node.pos, arena, s) > limitOf(dayState.day)) return false;
+      if (distUV(node.pos, arena) > circleRadius(finish, s) - s.circle.margin) return false;
+      dayState.stops.push({ ...node, arrive: round(arrive), leave: round(finish), manual: true });
+      dayState.t = finish; dayState.pos = node.pos; dayState.risk += node.risk * node.fight;
+      return true;
+    };
+    for (const id of order) {
+      const node = problem.nodes[byId.get(id)];
+      if (tryAdd(cur, node)) continue;
+      if (cur.day === 1) {
+        cur = days[2];
+        result.dayBreak = id; // Day 2 starts with this stop
+        if (tryAdd(cur, node)) continue;
+      }
+      result.dropped.push({ id, name: node.name, reason: cur.day === 1 ? 'day1' : 'late' });
+    }
+
+    // fill the rest of each day, never taking a stop the player chose
+    const blocked = problem.nodes.map(x => order.includes(x.id));
+    const finish = d => {
+      const st = days[d];
+      let extra = [];
+      if (fillMode) {
+        const best = searchDay(problem, d, st.pos, blocked, fillMode, st.t)[0];
+        if (best && best.stops.length) {
+          extra = best.stops.map(x => ({ ...x, manual: false }));
+          const used = new Set(extra.map(x => x.id)); // Day 2 must not take Day 1's extra bosses (by id: a spot can be listed twice)
+          problem.nodes.forEach((x, i) => { if (used.has(x.id)) blocked[i] = true; });
+        }
+      }
+      const stops = [...st.stops, ...extra];
+      const last = stops.length ? stops[stops.length - 1] : null;
+      const endT = last ? last.leave : s.startDelay;
+      const arenaPos = problem.nights[d].pos;
+      const arenaArrive = endT + travelMinutes(last ? last.pos : starts[d], arenaPos, s);
+      const arena = problem.nights[d];
+      const invasion = s.invasion[`day${d}`] ? { runes: Math.round(s.invasion.runes * s.runeMultiplier), minutes: s.invasion.minutes } : null;
+      const stopRunes = stops.reduce((a, x) => a + x.runes, 0);
+      return {
+        day: d, stops, startPos: starts[d], arenaPos, invasion,
+        minutes: round(arenaArrive + (invasion ? invasion.minutes : 0)), slack: round(limitOf(d) - arenaArrive),
+        stopRunes, runes: stopRunes + (invasion ? invasion.runes : 0),
+        nightBoss: { name: arena.name, runes: arena.runes, estimated: arena.estimated, location: arena.location },
+        risk: round(st.risk + extra.reduce((a, x) => a + x.risk * x.fight, 0)), ids: stops.map(x => x.id),
+      };
+    };
+    const d1 = finish(1), d2 = finish(2);
+    const plan = evaluate(problem, d1, d2);
+    plan.shortfall = Math.max(0, plan.targetRunes - plan.totalRunes);
+    plan.withinTolerance = plan.shortfall <= s.tolerance;
+    plan.reachesTarget = plan.totalRunes >= plan.needed;
+    Object.assign(plan, { kind: 'manual', kinds: ['manual'], label: 'Your route', isBest: false, manualCount: order.length - result.dropped.length });
+    result.plan = plan;
+    for (const x of result.dropped) {
+      result.notes.push(`${x.name} does not fit: there is no time left to reach the Night 2 circle after it, so it was left out.`);
+    }
+    return result;
+  }
+
   function planRoutes(problem) {
     const run = planCore(problem);
     let step = run.next();
@@ -455,6 +551,6 @@
 
   return {
     DEFAULTS, LEVEL_COST, LEVEL_CUM, levelForRunes, merge, norm, buildRuneIndex, lookupRunes,
-    buildProblem, planRoutes, planRoutesAsync, searchDay, circleRadius, travelMinutes, fightMinutes, riskWeight, distUV, jaccard,
+    buildProblem, planRoutes, planRoutesAsync, planManualRoute, searchDay, circleRadius, travelMinutes, fightMinutes, riskWeight, distUV, jaccard,
   };
 });

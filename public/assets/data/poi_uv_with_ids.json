@@ -859,5 +859,285 @@
   {
     "id": 214,
     "uv": [0.10520551282488253, 0.8360518003971222]
+  },
+  {
+    "id": 216,
+    "uv": [0.475039, 0.836101],
+    "location": "South Great Church"
+  },
+  {
+    "id": 217,
+    "uv": [0.785011, 0.760244],
+    "location": "East Ruins"
+  },
+  {
+    "id": 218,
+    "uv": [0.875851, 0.399826],
+    "location": "North Great Church"
+  },
+  {
+    "id": 219,
+    "uv": [0.228928, 0.609681],
+    "location": "West Ruins"
+  },
+  {
+    "id": 220,
+    "uv": [0.343176, 0.271407],
+    "location": "Western Fort Main"
+  },
+  {
+    "id": 221,
+    "uv": [0.462631, 0.606082],
+    "location": "Left of Great Crystal"
+  },
+  {
+    "id": 222,
+    "uv": [0.266419, 0.521244],
+    "location": "South of West Tower"
+  },
+  {
+    "id": 223,
+    "uv": [0.774434, 0.550274],
+    "location": "Middle Right Underground"
+  },
+  {
+    "id": 224,
+    "uv": [0.648478, 0.496225],
+    "location": "North of Great Crystal"
+  },
+  {
+    "id": 225,
+    "uv": [0.874476, 0.688865],
+    "location": "East Edge Underground"
+  },
+  {
+    "id": 226,
+    "uv": [0.357968, 0.646747],
+    "location": "East of West Ruins"
+  },
+  {
+    "id": 227,
+    "uv": [0.492475, 0.702086],
+    "location": "South of Great Crystal"
+  },
+  {
+    "id": 228,
+    "uv": [0.472493, 0.56923],
+    "location": "Under Crystal Bridge Near Center"
+  },
+  {
+    "id": 229,
+    "uv": [0.782782, 0.65903],
+    "location": "North of East Ruins Underground"
+  },
+  {
+    "id": 230,
+    "uv": [0.486658, 0.318062],
+    "location": "Before Divine Tower Bridge"
+  },
+  {
+    "id": 231,
+    "uv": [0.214042, 0.560132],
+    "location": "North of West Ruins"
+  },
+  {
+    "id": 232,
+    "uv": [0.360531, 0.851803],
+    "location": "Southwest Great Hollow Minor Base"
+  },
+  {
+    "id": 233,
+    "uv": [0.868228, 0.608588],
+    "location": "East Great Hollow Minor Base"
+  },
+  {
+    "id": 234,
+    "uv": [0.321778, 0.234752],
+    "location": "Western Fort Sealed Boss"
+  },
+  {
+    "id": 235,
+    "uv": [0.709747, 0.703715],
+    "location": "Eastern Fort Main"
+  },
+  {
+    "id": 236,
+    "uv": [0.675759, 0.521236],
+    "location": "Northeast of Great Crystal"
+  },
+  {
+    "id": 237,
+    "uv": [0.682471, 0.588013],
+    "location": "Great Hollow - Near Minor Base - Northeast of Great Crystal"
+  },
+  {
+    "id": 238,
+    "uv": [0.637161, 0.290601],
+    "location": "Great Hollow - Near North of Great Crystal"
+  },
+  {
+    "id": 239,
+    "uv": [0.324731, 0.721979],
+    "location": "Great Hollow - West Kaiden Ruins"
+  },
+  {
+    "id": 240,
+    "uv": [0.489896, 0.431929],
+    "location": "Great Hollow - Near Under Crystal Bridge Near Center"
+  },
+  {
+    "id": 241,
+    "uv": [0.741304, 0.090935],
+    "location": "Great Hollow - North Waterfall"
+  },
+  {
+    "id": 242,
+    "uv": [0.350767, 0.72773],
+    "location": "Great Hollow - Near East of West Ruins"
+  },
+  {
+    "id": 243,
+    "uv": [0.637161, 0.290601],
+    "location": "Great Hollow - Near North of Great Crystal"
+  },
+  {
+    "id": 244,
+    "uv": [0.350767, 0.539568],
+    "location": "West Great Hollow Minor Base"
+  },
+  {
+    "id": 245,
+    "uv": [0.533017, 0.932327],
+    "location": "Great Hollow - South Cuckoo Camp"
+  },
+  {
+    "id": 246,
+    "uv": [0.591898, 0.563501],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 247,
+    "uv": [0.45364, 0.836586],
+    "location": "South spot"
+  },
+  {
+    "id": 248,
+    "uv": [0.812784, 0.686464],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 249,
+    "uv": [0.682442, 0.735398],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 250,
+    "uv": [0.75379, 0.272952],
+    "location": "Northeast spot"
+  },
+  {
+    "id": 251,
+    "uv": [0.516999, 0.427445],
+    "location": "Center spot"
+  },
+  {
+    "id": 252,
+    "uv": [0.527262, 0.311005],
+    "location": "North spot"
+  },
+  {
+    "id": 253,
+    "uv": [0.751548, 0.808813],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 254,
+    "uv": [0.386565, 0.594971],
+    "location": "Southwest spot"
+  },
+  {
+    "id": 255,
+    "uv": [0.683871, 0.171974],
+    "location": "Northeast spot"
+  },
+  {
+    "id": 256,
+    "uv": [0.592598, 0.345106],
+    "location": "Northeast spot"
+  },
+  {
+    "id": 257,
+    "uv": [0.318848, 0.771994],
+    "location": "Southwest spot"
+  },
+  {
+    "id": 258,
+    "uv": [0.641495, 0.519971],
+    "location": "East spot"
+  },
+  {
+    "id": 259,
+    "uv": [0.544787, 0.491125],
+    "location": "Center spot"
+  },
+  {
+    "id": 260,
+    "uv": [0.748585, 0.48558],
+    "location": "East spot"
+  },
+  {
+    "id": 261,
+    "uv": [0.356251, 0.519411],
+    "location": "West spot"
+  },
+  {
+    "id": 262,
+    "uv": [0.698677, 0.623559],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 263,
+    "uv": [0.649305, 0.754206],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 264,
+    "uv": [0.606499, 0.629779],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 265,
+    "uv": [0.788786, 0.70032],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 266,
+    "uv": [0.769958, 0.607329],
+    "location": "East spot"
+  },
+  {
+    "id": 267,
+    "uv": [0.726128, 0.646333],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 268,
+    "uv": [0.785823, 0.558779],
+    "location": "East spot"
+  },
+  {
+    "id": 269,
+    "uv": [0.678369, 0.612672],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 270,
+    "uv": [0.574816, 0.570848],
+    "location": "Southeast spot"
+  },
+  {
+    "id": 271,
+    "uv": [0.632052, 0.563097],
+    "location": "Southeast spot"
   }
 ]

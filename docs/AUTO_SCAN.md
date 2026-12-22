@@ -38,7 +38,15 @@ for level 15 (or the goal you pick). They appear as small maps on the right; cli
 * **Settings** (saved): *Pace* (relaxed / team / fast), *Goal* level, *Solo* (+50% runes), and *Night invasion on
   Day 1 / Day 2*. An invasion (about one expedition in five) adds the invader's 12,000 runes and about 3.5 minutes
   of fighting; they come to you, so there is no travel. Tick it when an invader shows up and the routes re-plan.
-* Switch the panel off with Overlay Options > "Show route suggestions beside the map".
+* Switch the panel off with the **Routes: on/off** button, the × in the panel, or Overlay Options > "Show route
+  suggestions beside the map".
+* **Your own route:** press *Pick stops on the map*, then click the bosses on the big map in the order you want to
+  visit them (every boss you can pick shows a white ring). Click a chosen boss again, or its × in the list, to take it
+  out; *Clear* removes all. Your stops stay in your order: they go on Day 1 while there is time to reach the Night 1
+  circle, the first one that does not fit starts Day 2, and one that fits neither day is listed as "does not fit".
+  *Fill the rest with* lets the planner add bosses after your stops (most runes, fastest, lowest risk, or nothing).
+  Your route is the first card (★); added bosses are paler on the map and marked "(added)" in the steps. *Done
+  picking* gives map clicks back to the slot icons. A new seed starts a new route.
 
 What is real and what is assumed (also written under the panel):
 
@@ -59,8 +67,9 @@ of a ten times slower search. It runs in small steps so the window never freezes
 ## The finder window
 
 * **One monitor:** a normal window, as before.
-* **Two or more monitors:** the finder opens as a **borderless window covering the second monitor** (the largest
-  monitor that is not the primary one), so the game keeps the primary screen and the finder is a big second screen.
+* **Two or more monitors:** the finder opens as a **windowed borderless window on the second monitor** (the largest
+  monitor that is not the primary one). It fills that monitor's work area, so the Windows taskbar stays visible; the
+  game keeps the primary screen.
   It has small minimise (–) and close (✕) buttons in the top-right corner, since there is no title bar. Closing it quits
   the app, like closing the normal window. Plug a monitor in or out and the finder moves/rebuilds itself and shows the
   last scanned seed again.
@@ -69,13 +78,14 @@ of a ten times slower search. It runs in small steps so the window never freezes
   next scan teaches it again).
 * **Overlay Options > "Show the POI overlay over the game map automatically"**: when switched off the overlay never
   opens or closes by itself and no screenshots are taken to watch the map (the overlay hotkey still shows it by hand).
-  The setting is saved in `config/autodetect.json` (`enabled`).
+  The setting is saved in `config/autodetect.json` (`enabled`). It is **off by default**, and the overlay window starts
+  hidden.
 
 ## How it works
 
 ```
 Scan map -> game running? -> focus window -> wait for the map -> 2 screenshots
-         -> worker thread: align to the map art -> read 27 slots -> match 320 seeds -> seed id
+         -> worker thread: align to the map art -> read that map's slots -> match its seeds -> seed id
          -> finder applies the seed (selectMap / updateSelection / applySelections) -> overlay
 ```
 
@@ -88,7 +98,7 @@ Scan map -> game running? -> focus window -> wait for the map -> 2 screenshots
 | `app/main/keyState.js` | reads whether M/Esc/a mouse button is held (`GetAsyncKeyState` via optional `koffi`; the key still reaches the game) |
 | `app/main/mapWatcher.js` | optional auto-open of the overlay; takes screenshots only after M/Esc or while the map is open |
 | `src/core/mapScan.js` | the image analysis: alignment, per-slot icon matching, spawn rule |
-| `src/core/seedMatch.js` | finds the best of the 320 seeds, tolerates misreads |
+| `src/core/seedMatch.js` | finds the best seed (440 Limveld + 80 Great Hollow), tolerates misreads |
 | `src/core/mapSignature.js`, `scanGate.js` | cheap "is the map open?" check and the key trigger logic |
 | `src/core/png.js` | PNG writer used in the worker thread for the debug screenshots |
 | `src/overlay/runtime/renderer.js` | draws the labels and the POI circles |
@@ -99,7 +109,7 @@ Scan map -> game running? -> focus window -> wait for the map -> 2 screenshots
 | `src/finder/runtime/window-controls.js` | minimise / close buttons for the borderless finder |
 | `src/core/finderPlacement.js` | decides normal window vs. borderless on the second monitor |
 | `src/core/overlayPolicy.js` | when the overlay may show / hide itself (honours the automatic-overlay option) |
-| `tools/build_scan_templates.py` | rebuilds `public/assets/data/scan_templates.json` from the icon and map art |
+| `tools/build_scan_templates.py` | rebuilds `public/assets/data/scan_templates.json` from the icon and map art (keep its `mapIcons` block: the Great Hollow icons are not in `buildingIcons`) |
 
 Ideas the scanner relies on:
 
@@ -109,7 +119,13 @@ Ideas the scanner relies on:
 * Each of the 27 slots is matched against all icon templates (alpha-weighted correlation). Variants of one
   icon family (ruins_fire, ruins_frostbite…) are told apart on their badge square.
 * Every seed has exactly one spawn marker; it is faint, so the slot with the strongest blue glow gets it.
-* All 320 layouts are unique and differ by at least 11 slots, so a few misreads do not change the winner.
+* All 440 Limveld layouts are unique and differ by at least 10 slots, so a few misreads do not change the winner.
+* **Great Hollow** (DLC): its own map art, its own slots 28-40 in `coordsXY.json` (tagged `"map": "Great Hollow"`) and its
+  own icon art (`mapIcons` in `scan_templates.json`, same label names). Only Great Hollow seeds are compared.
+  Three sites (east ruins, south great church, east minor base) are on the map's lower layer and are not drawn
+  by default, so the scan reads 10 slots; 14 of the 80 layouts differ from another only on that layer, and a scan
+  of those ends "not sure" with the readable slots filled in: click the dashed (lower-layer) slots to finish.
+  Layouts 1026 (Gnoster) and 1194 (Straghess) have identical sites on both layers; pick the Nightlord on the medallion.
 
 ## Settings (`config/autodetect.json`)
 

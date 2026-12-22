@@ -16,8 +16,8 @@
     "dist:dir": "electron-builder --win zip"
   },
   "devDependencies": {
-    "electron": "^38.1.2",
-    "electron-builder": "^26.0.12"
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.fahid.nightreign.overlay",
@@ -70,8 +70,8 @@
     }
   },
   "dependencies": {
-    "glob": "^9.3.5",
-    "rimraf": "^4.4.1"
+    "glob": "^15.0.3",
+    "rimraf": "^6.1.4"
   },
   "optionalDependencies": {
     "koffi": "^2.9.0"

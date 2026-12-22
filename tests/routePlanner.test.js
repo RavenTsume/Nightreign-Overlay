@@ -91,7 +91,8 @@ test('the solo bonus scales runes but not fight times', () => {
   const a = rp.buildProblem(seeds[3], poiPos, runeIndex), b = rp.buildProblem(seeds[3], poiPos, runeIndex, { runeMultiplier: 1.5 });
   assert.strictEqual(b.nodes[0].runes, Math.round(a.nodes[0].runes * 1.5)); assert.strictEqual(b.nodes[0].fight, a.nodes[0].fight);
 });
-test('every one of the 320 seeds can be turned into a problem', () => {
+test('every seed (320 base + 200 DLC) can be turned into a problem', () => {
+  assert.strictEqual(seeds.length, 520);
   for (const seed of seeds) {
     const p = rp.buildProblem(seed, poiPos, runeIndex);
     assert.ok(p.spawn && p.nights[1] && p.nights[2] && p.nodes.length >= 15, `layout ${seed.layout_number}/${seed.nightlord}`);
@@ -237,6 +238,34 @@ test('Day 2 can start at the Day 1 night arena instead of the spawn point', () =
   const a = rp.buildProblem(seeds[20], poiPos, runeIndex), b = rp.buildProblem(seeds[20], poiPos, runeIndex, { day2Start: 'night1' });
   const ra = rp.planRoutes(a).plans[0].days[1], rb = rp.planRoutes(b).plans[0].days[1];
   assert.deepStrictEqual(ra.startPos, a.spawn.pos); assert.deepStrictEqual(rb.startPos, b.nights[1].pos);
+});
+test('manual route: own stops keep their order, every day obeys the time and circle rules, extras never repeat a stop', () => {
+  for (const seed of seeds.slice(0, 60)) {
+    const problem = rp.buildProblem(seed, poiPos, runeIndex);
+    if (!problem.nodes.length) continue;
+    // a deliberately odd order (unique: a few seeds list one map spot twice, which is one stop)
+    const picks = [...new Set(problem.nodes.slice(0, 7).map(n => n.id))].reverse();
+    for (const fill of ['yield', 'fastest', 'safe', 'none']) {
+      const { plan, dropped } = rp.planManualRoute(problem, picks, { fill });
+      const own = plan.days.flatMap(d => d.stops).filter(x => x.manual).map(x => x.id);
+      assert.deepStrictEqual(own, picks.filter(id => !dropped.some(d => d.id === id)), `seed ${seed.layout_number} ${fill}`);
+      const ids = plan.days.flatMap(d => d.ids);
+      assert.strictEqual(new Set(ids).size, ids.length, 'no stop twice');
+      plan.days.forEach(d => validateDay(problem, d));
+      if (fill === 'none') assert.ok(plan.days.flatMap(d => d.stops).every(x => x.manual));
+      else assert.ok(plan.totalRunes >= rp.planManualRoute(problem, picks, { fill: 'none' }).plan.totalRunes);
+    }
+  }
+});
+test('manual route: too many stops spill into Day 2, and what fits neither day is reported, not lost silently', () => {
+  const problem = rp.buildProblem(seeds[40], poiPos, runeIndex);
+  const all = [...new Set(problem.nodes.map(n => n.id))];
+  const res = rp.planManualRoute(problem, all, { fill: 'none' });
+  assert.ok(res.dayBreak, 'Day 2 started somewhere');
+  assert.ok(res.plan.days[0].stops.length > 0 && res.plan.days[1].stops.length > 0);
+  assert.ok(res.dropped.length > 0, 'not every boss of the map fits into two days');
+  assert.strictEqual(res.notes.length, res.dropped.length);
+  assert.strictEqual(res.plan.days[0].stops.length + res.plan.days[1].stops.length + res.dropped.length, all.length);
 });
 test('a seed without positions yields a clear note, not a crash', () => {
   const res = rp.planRoutes(rp.buildProblem({ spawn_points: [], field_bosses: [] }, poiPos, runeIndex));

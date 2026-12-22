@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "intervalMs": 500,
   "captureWidth": 640,
   "openThreshold": 0.85,

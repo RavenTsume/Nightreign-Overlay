@@ -23,6 +23,15 @@ Github link to the original repo: https://github.com/shahf215/Nightreign-Overlay
 
 ---
 
+### B. DLC layouts (The Forsaken Hollows) — extracted from game data
+- **Files in this repo:** the DLC entries in `public/assets/data/patterns_by_nightlord/*.json` (layout numbers 1001–1200, including the new `Harmonia.json` and `Straghess.json`), `seed_data.json` (seed ids 1001–1200; the 80 Great Hollow seeds use the Great Hollow slots 28–40 in `coordsXY.json`), POIs 216 and up in `poi_uv_with_ids.json`, and the DLC night bosses in `nightreign_rune_drops.json`.
+- **How they were made:** read from the game's own `regulation.bin` (a local install, read-only) with a one-off script. Param layouts were decoded with the paramdef definitions and row names of **Smithbox** by vawser (https://github.com/vawser/Smithbox, GPL-3.0). Those files were only used as a reference and are not included in this repository.
+- **Accuracy:** the same pipeline rebuilds the 320 base-game layouts at 92–100% per category against the existing data, and the finder slots at 99.9%. Some DLC names are derived from internal row names (e.g. "Day 1 Balancers Raid", "Camp - Camp B").
+- **Great Hollow map art and scan icons:** `public/assets/mapTypes/Great Hollow.webp` and the `mapIcons` entries of `scan_templates.json` were cut from an in-game screenshot of the Great Hollow map (seed 1194), with the run-specific icons painted out. The Great Hollow site positions were aligned with that screenshot (the game draws the Great Hollow about 1.22× larger than Limveld). Another seed tool's Great Hollow image was used only to check positions and the lower map layer; nothing from it is included.
+- **New icon variants:** `fort_fire`, `fort_holy`, `fort_blight`, `greatchurch_electric`, `greatchurch_frostbite` and `greatchurch_sleep` combine the existing fort / great church icons with the element badge of the matching ruins icon.
+
+---
+
 ## 2) Inspiration & research
 
 - **thefifthmatt's data and pattern sheet:** Used to validate any pattern data/information.

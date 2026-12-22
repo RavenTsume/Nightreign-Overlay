@@ -26,5 +26,18 @@
   { "id": "25", "x": 745, "y": 740 },
   { "id": "26", "x": 400, "y": 780 },
   { "id": "27", "x": 566, "y": 795 },
-  { "id": "nightlord", "x": 112, "y": 900 }
+  { "id": "nightlord", "x": 112, "y": 900 },
+  { "id": "28", "x": 343, "y": 271, "map": "Great Hollow", "label": "Western Fort" },
+  { "id": "29", "x": 710, "y": 704, "map": "Great Hollow", "label": "Eastern Fort" },
+  { "id": "30", "x": 229, "y": 610, "map": "Great Hollow", "label": "West Ruins" },
+  { "id": "31", "x": 785, "y": 760, "map": "Great Hollow", "layer": "lower", "label": "East Ruins" },
+  { "id": "32", "x": 876, "y": 400, "map": "Great Hollow", "label": "North Great Church" },
+  { "id": "33", "x": 475, "y": 836, "map": "Great Hollow", "layer": "lower", "label": "South Great Church" },
+  { "id": "34", "x": 361, "y": 852, "map": "Great Hollow", "label": "Southwest minor base" },
+  { "id": "35", "x": 351, "y": 540, "map": "Great Hollow", "label": "West minor base" },
+  { "id": "36", "x": 676, "y": 521, "map": "Great Hollow", "label": "Northeast minor base" },
+  { "id": "37", "x": 868, "y": 609, "map": "Great Hollow", "layer": "lower", "label": "East minor base" },
+  { "id": "38", "x": 325, "y": 722, "map": "Great Hollow", "label": "Spawn West Kaiden Ruins" },
+  { "id": "39", "x": 741, "y": 91, "map": "Great Hollow", "label": "Spawn North Waterfall" },
+  { "id": "40", "x": 533, "y": 932, "map": "Great Hollow", "label": "Spawn South Cuckoo Camp" }
 ]

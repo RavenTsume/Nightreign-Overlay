@@ -552,6 +552,27 @@ button.control-btn:active,
 .route-head {
   font-weight: 700;
   font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.route-hide {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 6px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.route-hide:hover {
+  opacity: 1;
+  border-color: currentColor;
+}
+#routesToggle[aria-pressed='false'] {
+  opacity: 0.65;
 }
 .route-settings {
   display: grid;
@@ -635,4 +656,66 @@ button.control-btn:active,
 .route-steps ol {
   margin: 4px 0 0 18px;
   padding: 0;
+}
+
+/* Your own route: pick stops on the big map */
+.route-manual {
+  margin: 10px 0;
+  padding: 8px;
+  border: 1px solid #374151;
+  border-radius: 6px;
+  display: grid;
+  gap: 6px;
+}
+.route-subhead {
+  font-weight: 700;
+}
+.route-manual-buttons {
+  display: flex;
+  gap: 6px;
+}
+.route-pick[aria-pressed='true'] {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #fff;
+}
+.route-pick-hint {
+  font-size: 12px;
+  color: #9ca3af;
+}
+.route-picks {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 13px;
+}
+.route-picks li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.route-picks li.route-pick-day1 {
+  color: #38bdf8;
+}
+.route-picks li.route-pick-day2 {
+  color: #fb923c;
+}
+.route-picks li.route-pick-dropped {
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+.route-pick-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.route-card.manual .route-card-title::before {
+  content: '★ ';
+}
+.route-steps li.route-added {
+  opacity: 0.7;
+  font-style: italic;
 }

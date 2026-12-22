@@ -11,6 +11,8 @@
     'Fulghor',
     'Caligo',
     'Heolstor',
+    'Harmonia',
+    'Straghess',
   ];
 
   let poiList = [];
@@ -82,22 +84,44 @@
     }
   }
 
+  // DLC layouts (game pattern ids 1000-1199 -> layout 1001-1200): 10 per base Nightlord in
+  // NIGHTLORD_GROUPS order, then 60 Harmonia and 60 Straghess.
+  const DLC_FIRST_ID = 1001;
+  const DLC_PER_BASE_NIGHTLORD = 10;
+  const DLC_PER_NEW_NIGHTLORD = 60;
+  const BASE_NIGHTLORD_COUNT = 8;
+
   function resolveNightlordForSeedId(seedId) {
     const idNum = Number(String(seedId).replace(/^0+/, '')) || 1;
+    if (idNum >= DLC_FIRST_ID) {
+      const offset = idNum - DLC_FIRST_ID;
+      const baseSpan = BASE_NIGHTLORD_COUNT * DLC_PER_BASE_NIGHTLORD;
+      if (offset < baseSpan) return NIGHTLORD_GROUPS[Math.floor(offset / DLC_PER_BASE_NIGHTLORD)] || null;
+      return NIGHTLORD_GROUPS[BASE_NIGHTLORD_COUNT + Math.floor((offset - baseSpan) / DLC_PER_NEW_NIGHTLORD)] || null;
+    }
     const perNightlord = 40;
     const groupIndex = Math.floor((idNum - 1) / perNightlord);
-    return NIGHTLORD_GROUPS[groupIndex] || null;
+    return groupIndex < BASE_NIGHTLORD_COUNT ? NIGHTLORD_GROUPS[groupIndex] || null : null;
   }
 
   function findSeed(list, seedId) {
     if (!list || seedId === undefined || seedId === null) return null;
     const idNum = Number(String(seedId).replace(/^0+/, '')) || 1;
+
+    // exact layout number first (needed for DLC layouts, which don't follow the 40-per-Nightlord scheme)
+    for (const entry of list) {
+      const candidateId = entry?.seedId ?? entry?.layout_number;
+      if ((Number(String(candidateId).replace(/^0+/, '')) || 1) === idNum) return entry;
+    }
+    if (idNum >= DLC_FIRST_ID) return null;
+
     const perNightlord = 40;
     const idx = ((idNum - 1) % perNightlord) + 1;
 
     for (const entry of list) {
       const candidateId = entry?.seedId ?? entry?.layout_number;
       const pNum = Number(String(candidateId).replace(/^0+/, '')) || 1;
+      if (pNum >= DLC_FIRST_ID) continue;
       const pIdx = ((Math.max(1, pNum) - 1) % perNightlord) + 1;
       if (pIdx === idx) {
         return entry;

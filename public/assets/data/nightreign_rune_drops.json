@@ -38,6 +38,11 @@
         "name": "Game8 - rune drop samples (cross-check)",
         "url": "https://game8.co/games/Elden-Ring-Nightreign/archives/522702",
         "pageUpdated": null
+      },
+      {
+        "name": "Game data extracted from the user's own Elden Ring Nightreign install (regulation.bin, NpcParam)",
+        "url": null,
+        "pageUpdated": null
       }
     ],
     "notes": [
@@ -48,7 +53,8 @@
       "Multi-boss fights are listed as one entry with the total; the breakdown field shows the parts (runes x count) when the source gives them.",
       "Entries with runes = null are listed as unknown in the source.",
       "Two breakdowns in the source do not add up to its stated total (ruins.albinauric-archers, evergaol.beastly-brigade). The stated total is kept and breakdownSum shows what the parts add up to.",
-      "Effort ratings, expeditions and dormant-power rewards are not included."
+      "Effort ratings, expeditions and dormant-power rewards are not included.",
+      "DLC night bosses (The Forsaken Hollows) come from game params: NpcParam getSoul x 8, the factor that reproduces the base-game night boss values above."
     ]
   },
   "deepOfNight": {
@@ -1329,6 +1335,111 @@
       "runes": null,
       "breakdown": null,
       "note": "Value listed as unknown in the source."
+    },
+    {
+      "id": "night1.great-red-bear",
+      "context": "night1",
+      "label": "Night boss, Day 1",
+      "boss": "Great Red Bear",
+      "runes": 25200,
+      "breakdown": null,
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
+    },
+    {
+      "id": "night1.death-knights",
+      "context": "night1",
+      "label": "Night boss, Day 1",
+      "boss": "Death Knights",
+      "runes": 12800,
+      "breakdown": [
+        {
+          "name": "Death Knight - Twinaxes",
+          "runes": 6400,
+          "count": 1
+        },
+        {
+          "name": "Death Knight - Longhaft Axe",
+          "runes": 6400,
+          "count": 1
+        }
+      ],
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
+    },
+    {
+      "id": "night1.curseblade-divine-beast-warrior",
+      "context": "night1",
+      "label": "Night boss, Day 1",
+      "boss": "Curseblade and Divine Beast Warrior",
+      "runes": 26800,
+      "breakdown": [
+        {
+          "name": "Curseblade",
+          "runes": 12000,
+          "count": 1
+        },
+        {
+          "name": "Divine Beast Warrior",
+          "runes": 14800,
+          "count": 1
+        }
+      ],
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
+    },
+    {
+      "id": "night1.demon-in-pain-demon-from-below",
+      "context": "night1",
+      "label": "Night boss, Day 1",
+      "boss": "Demon in Pain and Demon from Below",
+      "runes": 26400,
+      "breakdown": [
+        {
+          "name": "Demon in Pain",
+          "runes": 13200,
+          "count": 1
+        },
+        {
+          "name": "Demon from Below",
+          "runes": 13200,
+          "count": 1
+        }
+      ],
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
+    },
+    {
+      "id": "night2.lord-of-blood",
+      "context": "night2",
+      "label": "Night boss, Day 2",
+      "boss": "Lord of Blood",
+      "runes": 46000,
+      "breakdown": null,
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
+    },
+    {
+      "id": "night2.divine-beast-dancing-lion",
+      "context": "night2",
+      "label": "Night boss, Day 2",
+      "boss": "Divine Beast Dancing Lion",
+      "runes": 42000,
+      "breakdown": null,
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
+    },
+    {
+      "id": "night2.knight-artorias",
+      "context": "night2",
+      "label": "Night boss, Day 2",
+      "boss": "Knight Artorias",
+      "runes": 48000,
+      "breakdown": null,
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
+    },
+    {
+      "id": "night2.demon-prince",
+      "context": "night2",
+      "label": "Night boss, Day 2",
+      "boss": "Demon Prince",
+      "runes": 48000,
+      "breakdown": null,
+      "note": "Computed from game params (NpcParam getSoul x 8, the factor that reproduces the base-game values); DLC, not checked in game."
     }
   ],
   "byBoss": {

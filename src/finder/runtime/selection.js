@@ -36,6 +36,8 @@
       'Fulghor',
       'Caligo',
       'Heolstor',
+      'Harmonia',
+      'Straghess',
     ];
 
     function getSlotOptions(slotId, excludeCurrent) {
@@ -191,8 +193,14 @@
     }
 
     function onSlotClick(slotId) {
-      if (slotId === 'nightlord') return; // detected automatically, nothing to choose
       if (!state.current.activeMapType) return;
+      if (slotId === 'nightlord') {
+        // normally the sites alone identify the seed; only when the remaining candidates differ just in their
+        // Nightlord (one Great Hollow pair: 1026 Gnoster / 1194 Straghess) is there something to choose
+        // (getSlotOptions ignores the slot's own value, so this is "Nightlords that fit the sites picked so far")
+        const lords = getSlotOptions('nightlord', false).filter(opt => opt.id !== 'empty');
+        if (lords.length < 2) return;
+      }
       const currentVal = state.current.selectionBySlot[slotId] || 'empty';
       const options = getSlotOptions(slotId, false);
       if (

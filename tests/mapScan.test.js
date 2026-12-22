@@ -55,6 +55,26 @@ test('exactly one spawn: ring on open ground -> "spawn", glow on a church -> "ch
   got = labels(scan.fuse([scan.classifyFrame(composePanel({ placements: { ...LAYOUT, '01': 'church_spawn' } }), templates, slots)]));
   assert.strictEqual(got['01'], 'church_spawn');
 });
+// Great Hollow: its own map art and slots 28-40 (the lower-layer slots 31, 33 and 37 are not scanned)
+// (ruins_bleed on 30: the scanner's ruins badge check confuses poison with blight even on Limveld panels)
+const GH = { '28': 'fort_magic', '29': 'fort_holy', '30': 'ruins_bleed', '32': 'greatchurch_electric', '34': 'church', '35': 'sorcerers', '38': 'spawn' };
+test('Great Hollow: recognised as its own map, only its 10 visible slots are read', () => {
+  const a = scan.align(scan.toWork(composePanel({ map: 'Great Hollow', s: 1.02, tx: 0.01 })), templates);
+  assert.strictEqual(a.map, 'Great Hollow');
+  const r = scan.classifyFrame(composePanel({ map: 'Great Hollow', placements: GH }), templates, slots);
+  assert.deepStrictEqual(Object.keys(r.slots).sort(), ['28', '29', '30', '32', '34', '35', '36', '38', '39', '40']);
+  const limveld = scan.classifyFrame(composePanel({ placements: LAYOUT }), templates, slots);
+  assert.strictEqual(Object.keys(limveld.slots).length, 27);
+  assert.ok(Object.keys(limveld.slots).every(id => Number(id) <= 27));
+});
+test('Great Hollow: reads the new fort / great church variants and the spawn', () => {
+  const got = labels(scan.fuse([scan.classifyFrame(composePanel({ map: 'Great Hollow', placements: GH }), templates, slots)]));
+  for (const [id, want] of Object.entries(GH)) assert.strictEqual(got[id], want, `slot ${id}`);
+  for (const id of ['36', '39', '40']) assert.strictEqual(got[id], 'empty', `slot ${id}`);
+  const variants = { '28': 'fort_fire', '29': 'fort_blight', '32': 'greatchurch_sleep' };
+  const got2 = labels(scan.fuse([scan.classifyFrame(composePanel({ map: 'Great Hollow', placements: { ...GH, ...variants } }), templates, slots)]));
+  for (const [id, want] of Object.entries(variants)) assert.strictEqual(got2[id], want, `slot ${id}`);
+});
 test('fuse keeps the more confident of two screenshots', () => {
   const a = { slots: { '01': { label: 'empty', score: 0.3, family: 'empty', blue: 0 } } };
   const b = { slots: { '01': { label: 'church', score: 0.8, family: 'church', blue: 0 } } };

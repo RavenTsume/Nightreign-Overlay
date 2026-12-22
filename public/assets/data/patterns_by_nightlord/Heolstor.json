@@ -10416,5 +10416,1940 @@
         "location": "Below Summonwater Hawk"
       }
     ]
+  },
+  {
+    "layout_number": "1071",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Default",
+    "churches": [
+      {
+        "poi_id": 33,
+        "value": "Church - Normal",
+        "location": "West of Warmaster's Shack"
+      },
+      {
+        "poi_id": 108,
+        "value": "Church - Normal",
+        "location": "Waypoint Ruins"
+      },
+      {
+        "poi_id": 31,
+        "value": "Church - Normal",
+        "location": "Far Southwest"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 32,
+        "value": "Sorcerer's Rise - Withered Trees",
+        "location": "Stormhill South of Gate"
+      },
+      {
+        "poi_id": 106,
+        "value": "Sorcerer's Rise - Windy Trees",
+        "location": "Minor Erdtree"
+      }
+    ],
+    "evergaols": [
+      {
+        "poi_id": 81,
+        "boss": "Banished Knights",
+        "location": "East of Lake"
+      },
+      {
+        "poi_id": 76,
+        "boss": "Crucible Knight with Sword",
+        "location": "Stormhill"
+      },
+      {
+        "poi_id": 77,
+        "boss": "Nox Warriors",
+        "location": "Highroad"
+      },
+      {
+        "poi_id": 80,
+        "boss": "Crystalians",
+        "location": "Mistwood"
+      },
+      {
+        "poi_id": 82,
+        "boss": "Omen",
+        "location": "Northwest of Lake"
+      },
+      {
+        "poi_id": 79,
+        "boss": "Godskin Noble",
+        "location": "Northeast Tunnel Entrance"
+      },
+      {
+        "poi_id": 78,
+        "boss": "Grave Warden Duelist",
+        "location": "Murkwater Terminus"
+      }
+    ],
+    "field_bosses": [
+      {
+        "poi_id": 158,
+        "boss": "Ancestor Spirit",
+        "location": "Castle Rooftop"
+      },
+      {
+        "poi_id": 83,
+        "boss": "Bell Bearing Hunter",
+        "location": "Mistwood Spectral Hawk"
+      },
+      {
+        "poi_id": 90,
+        "boss": "Black Blade Kindred",
+        "location": "East of Murkwater Terminus"
+      },
+      {
+        "poi_id": 88,
+        "boss": "Flying Dragon",
+        "location": "Stormhill Spectral Hawk"
+      },
+      {
+        "poi_id": 91,
+        "boss": "Death Rite Bird",
+        "location": "Northwest of Summonwater"
+      },
+      {
+        "poi_id": 92,
+        "boss": "Black Knife Assassin",
+        "location": "North Mistwood"
+      },
+      {
+        "poi_id": 84,
+        "boss": "Miranda Blossom",
+        "location": "Lake Field Boss"
+      },
+      {
+        "poi_id": 87,
+        "boss": "Golden Hippopotamus",
+        "location": "North of Murkwater Terminus"
+      },
+      {
+        "poi_id": 85,
+        "boss": "Royal Revenant",
+        "location": "Far Southwest of Lake"
+      },
+      {
+        "poi_id": 86,
+        "boss": "Night's Cavalry",
+        "location": "North of Stormhill Tunnel Entrance"
+      },
+      {
+        "poi_id": 89,
+        "boss": "Red Wolf",
+        "location": "Northwest Stormhill Cliffside"
+      }
+    ],
+    "castle": [
+      {
+        "poi_id": 159,
+        "boss": "Crucible Knights",
+        "location": "Castle"
+      }
+    ],
+    "ruins": [
+      {
+        "poi_id": 108,
+        "value": "Ruins - Battlemages",
+        "location": "Waypoint Ruins"
+      },
+      {
+        "poi_id": 99,
+        "value": "Ruins - Runebear",
+        "location": "Northeast Stormhill"
+      },
+      {
+        "poi_id": 96,
+        "value": "Ruins - Erdtree Burial Watchdogs",
+        "location": "Gatefront"
+      },
+      {
+        "poi_id": 101,
+        "value": "Ruins - Erdtree Burial Watchdogs",
+        "location": "Summonwater"
+      },
+      {
+        "poi_id": 105,
+        "value": "Ruins - Runebear",
+        "location": "West Mistwood"
+      },
+      {
+        "poi_id": 98,
+        "value": "Ruins - Erdtree Burial Watchdogs",
+        "location": "Alexander Spot"
+      }
+    ],
+    "forts": [
+      {
+        "poi_id": 34,
+        "value": "Fort - Guardian Golem",
+        "location": "Above Stormhill Tunnel Entrance"
+      }
+    ],
+    "camps": [
+      {
+        "poi_id": 35,
+        "value": "Camp - Camp B",
+        "location": "Northeast of Saintsbridge"
+      },
+      {
+        "poi_id": 36,
+        "value": "Camp - Flame Chariots",
+        "location": "Below Summonwater Hawk"
+      }
+    ],
+    "great_churches": [
+      {
+        "poi_id": 100,
+        "value": "Great Church - Oracle Envoys",
+        "location": "Summonwater Approach"
+      },
+      {
+        "poi_id": 102,
+        "value": "Great Church - Guardian Golem",
+        "location": "Artist's Shack"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 37,
+        "value": "Small Camp - Caravans",
+        "location": "Third Church"
+      },
+      {
+        "poi_id": 30,
+        "value": "Small Camp - Caravans",
+        "location": "Lake"
+      }
+    ],
+    "townships": [
+      {
+        "poi_id": 29,
+        "value": "Township - Township",
+        "location": "East of Cavalry Bridge"
+      }
+    ],
+    "night1": {
+      "circle_location": "Northeast of Lake",
+      "boss": "Battlefield Commander",
+      "poi_id": 184
+    },
+    "night2": {
+      "circle_location": "Southwest Corner",
+      "boss": "Tree Sentinel and Royal Cavalrymen",
+      "poi_id": 180
+    },
+    "extra_night_boss": "empty",
+    "special_events": [
+      {
+        "event": "Day 2 Gladius Invasion",
+        "night": 2,
+        "location": null,
+        "poi_id": 214
+      }
+    ],
+    "spawn_points": [
+      {
+        "poi_id": 208,
+        "value": "Spawn Point",
+        "location": "Northeast of Saintsbridge"
+      }
+    ]
+  },
+  {
+    "layout_number": "1072",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Default",
+    "churches": [
+      {
+        "poi_id": 32,
+        "value": "Church - Normal",
+        "location": "Stormhill South of Gate"
+      },
+      {
+        "poi_id": 29,
+        "value": "Church - Normal",
+        "location": "East of Cavalry Bridge"
+      },
+      {
+        "poi_id": 36,
+        "value": "Church - Normal",
+        "location": "Below Summonwater Hawk"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 108,
+        "value": "Sorcerer's Rise - Unlit Candle",
+        "location": "Waypoint Ruins"
+      },
+      {
+        "poi_id": 30,
+        "value": "Sorcerer's Rise - Imp Statue",
+        "location": "Lake"
+      }
+    ],
+    "evergaols": [
+      {
+        "poi_id": 79,
+        "boss": "Death Rite Bird",
+        "location": "Northeast Tunnel Entrance"
+      },
+      {
+        "poi_id": 76,
+        "boss": "Dragonkin Soldier",
+        "location": "Stormhill"
+      },
+      {
+        "poi_id": 82,
+        "boss": "Bloodhound Knight",
+        "location": "Northwest of Lake"
+      },
+      {
+        "poi_id": 80,
+        "boss": "Omen",
+        "location": "Mistwood"
+      },
+      {
+        "poi_id": 81,
+        "boss": "Beastmen of Farum Azula",
+        "location": "East of Lake"
+      },
+      {
+        "poi_id": 77,
+        "boss": "Banished Knights",
+        "location": "Highroad"
+      },
+      {
+        "poi_id": 78,
+        "boss": "Crucible Knight with Sword",
+        "location": "Murkwater Terminus"
+      }
+    ],
+    "field_bosses": [
+      {
+        "poi_id": 158,
+        "boss": "Ancestor Spirit",
+        "location": "Castle Rooftop"
+      },
+      {
+        "poi_id": 91,
+        "boss": "Magma Wyrm",
+        "location": "Northwest of Summonwater"
+      },
+      {
+        "poi_id": 89,
+        "boss": "Bell Bearing Hunter",
+        "location": "Northwest Stormhill Cliffside"
+      },
+      {
+        "poi_id": 85,
+        "boss": "Black Blade Kindred",
+        "location": "Far Southwest of Lake"
+      },
+      {
+        "poi_id": 87,
+        "boss": "Ulcerated Tree Spirit",
+        "location": "North of Murkwater Terminus"
+      },
+      {
+        "poi_id": 90,
+        "boss": "Royal Revenant",
+        "location": "East of Murkwater Terminus"
+      },
+      {
+        "poi_id": 92,
+        "boss": "Leonine Misbegotten",
+        "location": "North Mistwood"
+      },
+      {
+        "poi_id": 86,
+        "boss": "Golden Hippopotamus",
+        "location": "North of Stormhill Tunnel Entrance"
+      },
+      {
+        "poi_id": 84,
+        "boss": "Grafted Scion",
+        "location": "Lake Field Boss"
+      },
+      {
+        "poi_id": 88,
+        "boss": "Elder Lion",
+        "location": "Stormhill Spectral Hawk"
+      },
+      {
+        "poi_id": 83,
+        "boss": "Ancient Hero of Zamor",
+        "location": "Mistwood Spectral Hawk"
+      }
+    ],
+    "castle": [
+      {
+        "poi_id": 159,
+        "boss": "Crucible Knights",
+        "location": "Castle"
+      }
+    ],
+    "ruins": [],
+    "forts": [],
+    "camps": [
+      {
+        "poi_id": 94,
+        "value": "Camp - Elder Lion",
+        "location": "Groveside"
+      },
+      {
+        "poi_id": 101,
+        "value": "Camp - Frenzied Flame Troll",
+        "location": "Summonwater"
+      },
+      {
+        "poi_id": 93,
+        "value": "Camp - Royal Army Knights",
+        "location": "South Lake"
+      },
+      {
+        "poi_id": 107,
+        "value": "Camp - Royal Army Knights",
+        "location": "South Mistwood"
+      },
+      {
+        "poi_id": 34,
+        "value": "Camp - Camp E",
+        "location": "Above Stormhill Tunnel Entrance"
+      }
+    ],
+    "great_churches": [
+      {
+        "poi_id": 95,
+        "value": "Great Church - Oracle Envoys",
+        "location": "Stormhill North of Gate"
+      },
+      {
+        "poi_id": 100,
+        "value": "Great Church - Mausoleum Knight",
+        "location": "Summonwater Approach"
+      },
+      {
+        "poi_id": 31,
+        "value": "Great Church - Guardian Golem",
+        "location": "Far Southwest"
+      },
+      {
+        "poi_id": 33,
+        "value": "Great Church - Fire Monk",
+        "location": "West of Warmaster's Shack"
+      },
+      {
+        "poi_id": 102,
+        "value": "Great Church - Oracle Envoys",
+        "location": "Artist's Shack"
+      },
+      {
+        "poi_id": 37,
+        "value": "Great Church - Guardian Golem",
+        "location": "Third Church"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 35,
+        "value": "Small Camp - Caravans",
+        "location": "Northeast of Saintsbridge"
+      },
+      {
+        "poi_id": 106,
+        "value": "Small Camp - Caravans",
+        "location": "Minor Erdtree"
+      }
+    ],
+    "townships": [],
+    "night1": {
+      "circle_location": "East of Saintsbridge",
+      "boss": "Night's Cavalry Duo",
+      "poi_id": 182
+    },
+    "night2": {
+      "circle_location": "West Stormhill Graveyard",
+      "boss": "Crucible Knight and Golden Hippopotamus",
+      "poi_id": 176
+    },
+    "extra_night_boss": "empty",
+    "special_events": [],
+    "spawn_points": [
+      {
+        "poi_id": 202,
+        "value": "Spawn Point",
+        "location": "Above Stormhill Tunnel Entrance"
+      }
+    ]
+  },
+  {
+    "layout_number": "1073",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Default",
+    "churches": [
+      {
+        "poi_id": 32,
+        "value": "Church - Normal",
+        "location": "Stormhill South of Gate"
+      },
+      {
+        "poi_id": 31,
+        "value": "Church - Normal",
+        "location": "Far Southwest"
+      },
+      {
+        "poi_id": 30,
+        "value": "Church - Normal",
+        "location": "Lake"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 106,
+        "value": "Sorcerer's Rise - Fog Door",
+        "location": "Minor Erdtree"
+      },
+      {
+        "poi_id": 36,
+        "value": "Sorcerer's Rise - Above Door",
+        "location": "Below Summonwater Hawk"
+      },
+      {
+        "poi_id": 108,
+        "value": "Sorcerer's Rise - Withered Trees",
+        "location": "Waypoint Ruins"
+      }
+    ],
+    "evergaols": [
+      {
+        "poi_id": 79,
+        "boss": "Godskin Duo",
+        "location": "Northeast Tunnel Entrance"
+      },
+      {
+        "poi_id": 76,
+        "boss": "Grave Warden Duelist",
+        "location": "Stormhill"
+      },
+      {
+        "poi_id": 82,
+        "boss": "Godskin Apostle",
+        "location": "Northwest of Lake"
+      },
+      {
+        "poi_id": 81,
+        "boss": "Crystalians",
+        "location": "East of Lake"
+      },
+      {
+        "poi_id": 77,
+        "boss": "Banished Knights",
+        "location": "Highroad"
+      },
+      {
+        "poi_id": 80,
+        "boss": "Crucible Knight with Sword",
+        "location": "Mistwood"
+      },
+      {
+        "poi_id": 78,
+        "boss": "Beastmen of Farum Azula",
+        "location": "Murkwater Terminus"
+      }
+    ],
+    "field_bosses": [
+      {
+        "poi_id": 158,
+        "boss": "Bell Bearing Hunter",
+        "location": "Castle Rooftop"
+      },
+      {
+        "poi_id": 88,
+        "boss": "Black Blade Kindred",
+        "location": "Stormhill Spectral Hawk"
+      },
+      {
+        "poi_id": 84,
+        "boss": "Magma Wyrm",
+        "location": "Lake Field Boss"
+      },
+      {
+        "poi_id": 90,
+        "boss": "Death Rite Bird",
+        "location": "East of Murkwater Terminus"
+      },
+      {
+        "poi_id": 86,
+        "boss": "Draconic Tree Sentinel",
+        "location": "North of Stormhill Tunnel Entrance"
+      },
+      {
+        "poi_id": 83,
+        "boss": "Royal Revenant",
+        "location": "Mistwood Spectral Hawk"
+      },
+      {
+        "poi_id": 91,
+        "boss": "Grafted Scion",
+        "location": "Northwest of Summonwater"
+      },
+      {
+        "poi_id": 85,
+        "boss": "Leonine Misbegotten",
+        "location": "Far Southwest of Lake"
+      },
+      {
+        "poi_id": 89,
+        "boss": "Miranda Blossom",
+        "location": "Northwest Stormhill Cliffside"
+      },
+      {
+        "poi_id": 87,
+        "boss": "Elder Lion",
+        "location": "North of Murkwater Terminus"
+      },
+      {
+        "poi_id": 92,
+        "boss": "Red Wolf",
+        "location": "North Mistwood"
+      }
+    ],
+    "castle": [
+      {
+        "poi_id": 159,
+        "boss": "Banished Knights",
+        "location": "Castle"
+      }
+    ],
+    "ruins": [],
+    "forts": [],
+    "camps": [
+      {
+        "poi_id": 101,
+        "value": "Camp - Banished Knights",
+        "location": "Summonwater"
+      },
+      {
+        "poi_id": 105,
+        "value": "Camp - Frenzied Flame Troll",
+        "location": "West Mistwood"
+      },
+      {
+        "poi_id": 95,
+        "value": "Camp - Redmane Knights",
+        "location": "Stormhill North of Gate"
+      },
+      {
+        "poi_id": 93,
+        "value": "Camp - Redmane Knights",
+        "location": "South Lake"
+      },
+      {
+        "poi_id": 33,
+        "value": "Camp - Flame Chariots",
+        "location": "West of Warmaster's Shack"
+      },
+      {
+        "poi_id": 94,
+        "value": "Camp - Frenzied Flame Troll",
+        "location": "Groveside"
+      },
+      {
+        "poi_id": 215,
+        "value": "Camp - Frenzied Flame Troll",
+        "location": "Southwest of Minor Erdtree"
+      },
+      {
+        "poi_id": 103,
+        "value": "Camp - Banished Knights",
+        "location": "Northwest Mistwood"
+      }
+    ],
+    "great_churches": [
+      {
+        "poi_id": 108,
+        "value": "Great Church - Fire Monk",
+        "location": "Waypoint Ruins"
+      },
+      {
+        "poi_id": 100,
+        "value": "Great Church - Mausoleum Knight",
+        "location": "Summonwater Approach"
+      },
+      {
+        "poi_id": 35,
+        "value": "Great Church - Guardian Golem",
+        "location": "Northeast of Saintsbridge"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 29,
+        "value": "Small Camp - Caravans and Nobles",
+        "location": "East of Cavalry Bridge"
+      },
+      {
+        "poi_id": 34,
+        "value": "Small Camp - Caravans",
+        "location": "Above Stormhill Tunnel Entrance"
+      }
+    ],
+    "townships": [
+      {
+        "poi_id": 37,
+        "value": "Township - Township",
+        "location": "Third Church"
+      }
+    ],
+    "night1": {
+      "circle_location": "East of Saintsbridge",
+      "boss": "Night's Cavalry Duo",
+      "poi_id": 182
+    },
+    "night2": {
+      "circle_location": "Northwest Corner",
+      "boss": "Tree Sentinel and Royal Cavalrymen",
+      "poi_id": 178
+    },
+    "extra_night_boss": "empty",
+    "special_events": [
+      {
+        "event": "Day 1 Caligo Blizzard",
+        "night": 1,
+        "location": null,
+        "poi_id": 214
+      }
+    ],
+    "spawn_points": [
+      {
+        "poi_id": 201,
+        "value": "Spawn Point",
+        "location": "East of Cavalry Bridge"
+      }
+    ]
+  },
+  {
+    "layout_number": "1074",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Default",
+    "churches": [
+      {
+        "poi_id": 32,
+        "value": "Church - Normal",
+        "location": "Stormhill South of Gate"
+      },
+      {
+        "poi_id": 108,
+        "value": "Church - Normal",
+        "location": "Waypoint Ruins"
+      },
+      {
+        "poi_id": 30,
+        "value": "Church - Normal",
+        "location": "Lake"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 37,
+        "value": "Sorcerer's Rise - Fake Building",
+        "location": "Third Church"
+      },
+      {
+        "poi_id": 33,
+        "value": "Sorcerer's Rise - Windy Trees",
+        "location": "West of Warmaster's Shack"
+      }
+    ],
+    "evergaols": [
+      {
+        "poi_id": 81,
+        "boss": "Godskin Noble",
+        "location": "East of Lake"
+      },
+      {
+        "poi_id": 77,
+        "boss": "Godskin Apostle",
+        "location": "Highroad"
+      },
+      {
+        "poi_id": 78,
+        "boss": "Beastmen of Farum Azula",
+        "location": "Murkwater Terminus"
+      },
+      {
+        "poi_id": 76,
+        "boss": "Banished Knights",
+        "location": "Stormhill"
+      },
+      {
+        "poi_id": 80,
+        "boss": "Nox Warriors",
+        "location": "Mistwood"
+      },
+      {
+        "poi_id": 79,
+        "boss": "Beastly Brigade",
+        "location": "Northeast Tunnel Entrance"
+      },
+      {
+        "poi_id": 82,
+        "boss": "Stoneskin Lords",
+        "location": "Northwest of Lake"
+      }
+    ],
+    "field_bosses": [
+      {
+        "poi_id": 158,
+        "boss": "Death Rite Bird",
+        "location": "Castle Rooftop"
+      },
+      {
+        "poi_id": 90,
+        "boss": "Ulcerated Tree Spirit",
+        "location": "East of Murkwater Terminus"
+      },
+      {
+        "poi_id": 86,
+        "boss": "Flying Dragon",
+        "location": "North of Stormhill Tunnel Entrance"
+      },
+      {
+        "poi_id": 85,
+        "boss": "Royal Carian Knight",
+        "location": "Far Southwest of Lake"
+      },
+      {
+        "poi_id": 89,
+        "boss": "Erdtree Avatar",
+        "location": "Northwest Stormhill Cliffside"
+      },
+      {
+        "poi_id": 92,
+        "boss": "Elder Lion",
+        "location": "North Mistwood"
+      },
+      {
+        "poi_id": 87,
+        "boss": "Ancient Hero of Zamor",
+        "location": "North of Murkwater Terminus"
+      },
+      {
+        "poi_id": 91,
+        "boss": "Miranda Blossom",
+        "location": "Northwest of Summonwater"
+      },
+      {
+        "poi_id": 88,
+        "boss": "Royal Revenant",
+        "location": "Stormhill Spectral Hawk"
+      },
+      {
+        "poi_id": 84,
+        "boss": "Grafted Scion",
+        "location": "Lake Field Boss"
+      },
+      {
+        "poi_id": 83,
+        "boss": "Leonine Misbegotten",
+        "location": "Mistwood Spectral Hawk"
+      }
+    ],
+    "castle": [
+      {
+        "poi_id": 159,
+        "boss": "Crucible Knights",
+        "location": "Castle"
+      }
+    ],
+    "ruins": [],
+    "forts": [],
+    "camps": [
+      {
+        "poi_id": 101,
+        "value": "Camp - Royal Army Knights",
+        "location": "Summonwater"
+      },
+      {
+        "poi_id": 93,
+        "value": "Camp - Leonine Misbegotten",
+        "location": "South Lake"
+      },
+      {
+        "poi_id": 107,
+        "value": "Camp - Elder Lion",
+        "location": "South Mistwood"
+      },
+      {
+        "poi_id": 95,
+        "value": "Camp - Elder Lion",
+        "location": "Stormhill North of Gate"
+      },
+      {
+        "poi_id": 36,
+        "value": "Camp - Camp B",
+        "location": "Below Summonwater Hawk"
+      },
+      {
+        "poi_id": 106,
+        "value": "Camp - Flame Chariots",
+        "location": "Minor Erdtree"
+      },
+      {
+        "poi_id": 104,
+        "value": "Camp - Leonine Misbegotten",
+        "location": "Northeast Mistwood"
+      }
+    ],
+    "great_churches": [
+      {
+        "poi_id": 103,
+        "value": "Great Church - Oracle Envoys",
+        "location": "Northwest Mistwood"
+      },
+      {
+        "poi_id": 94,
+        "value": "Great Church - Mausoleum Knight",
+        "location": "Groveside"
+      },
+      {
+        "poi_id": 31,
+        "value": "Great Church - Guardian Golem",
+        "location": "Far Southwest"
+      },
+      {
+        "poi_id": 108,
+        "value": "Great Church - Oracle Envoys",
+        "location": "Waypoint Ruins"
+      },
+      {
+        "poi_id": 35,
+        "value": "Great Church - Guardian Golem",
+        "location": "Northeast of Saintsbridge"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 34,
+        "value": "Small Camp - Caravans",
+        "location": "Above Stormhill Tunnel Entrance"
+      },
+      {
+        "poi_id": 29,
+        "value": "Small Camp - Caravans",
+        "location": "East of Cavalry Bridge"
+      }
+    ],
+    "townships": [],
+    "night1": {
+      "circle_location": "Northeast Corner",
+      "boss": "Valiant Gargoyle",
+      "poi_id": 177
+    },
+    "night2": {
+      "circle_location": "South of Castle Night Circle",
+      "boss": "Draconic Tree Sentinel and Royal Cavalrymen",
+      "poi_id": 187
+    },
+    "extra_night_boss": "empty",
+    "special_events": [],
+    "spawn_points": [
+      {
+        "poi_id": 204,
+        "value": "Spawn Point",
+        "location": "Below Summonwater Hawk"
+      }
+    ]
+  },
+  {
+    "layout_number": "1075",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Default",
+    "churches": [
+      {
+        "poi_id": 106,
+        "value": "Church - Normal",
+        "location": "Minor Erdtree"
+      },
+      {
+        "poi_id": 32,
+        "value": "Church - Normal",
+        "location": "Stormhill South of Gate"
+      },
+      {
+        "poi_id": 108,
+        "value": "Church - Normal",
+        "location": "Waypoint Ruins"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 29,
+        "value": "Sorcerer's Rise - Pool Reflection",
+        "location": "East of Cavalry Bridge"
+      },
+      {
+        "poi_id": 37,
+        "value": "Sorcerer's Rise - Fog Door",
+        "location": "Third Church"
+      }
+    ],
+    "evergaols": [
+      {
+        "poi_id": 76,
+        "boss": "Death Rite Bird",
+        "location": "Stormhill"
+      },
+      {
+        "poi_id": 77,
+        "boss": "Omen",
+        "location": "Highroad"
+      },
+      {
+        "poi_id": 82,
+        "boss": "Stoneskin Lords",
+        "location": "Northwest of Lake"
+      },
+      {
+        "poi_id": 80,
+        "boss": "Banished Knights",
+        "location": "Mistwood"
+      },
+      {
+        "poi_id": 81,
+        "boss": "Dragonkin Soldier",
+        "location": "East of Lake"
+      },
+      {
+        "poi_id": 79,
+        "boss": "Beastly Brigade",
+        "location": "Northeast Tunnel Entrance"
+      },
+      {
+        "poi_id": 78,
+        "boss": "Crucible Knight with Spear",
+        "location": "Murkwater Terminus"
+      }
+    ],
+    "field_bosses": [
+      {
+        "poi_id": 158,
+        "boss": "Magma Wyrm",
+        "location": "Castle Rooftop"
+      },
+      {
+        "poi_id": 89,
+        "boss": "Flying Dragon",
+        "location": "Northwest Stormhill Cliffside"
+      },
+      {
+        "poi_id": 83,
+        "boss": "Ulcerated Tree Spirit",
+        "location": "Mistwood Spectral Hawk"
+      },
+      {
+        "poi_id": 85,
+        "boss": "Royal Carian Knight",
+        "location": "Far Southwest of Lake"
+      },
+      {
+        "poi_id": 86,
+        "boss": "Erdtree Avatar",
+        "location": "North of Stormhill Tunnel Entrance"
+      },
+      {
+        "poi_id": 88,
+        "boss": "Ancient Hero of Zamor",
+        "location": "Stormhill Spectral Hawk"
+      },
+      {
+        "poi_id": 84,
+        "boss": "Red Wolf",
+        "location": "Lake Field Boss"
+      },
+      {
+        "poi_id": 91,
+        "boss": "Elder Lion",
+        "location": "Northwest of Summonwater"
+      },
+      {
+        "poi_id": 90,
+        "boss": "Night's Cavalry",
+        "location": "East of Murkwater Terminus"
+      },
+      {
+        "poi_id": 92,
+        "boss": "Miranda Blossom",
+        "location": "North Mistwood"
+      },
+      {
+        "poi_id": 87,
+        "boss": "Black Knife Assassin",
+        "location": "North of Murkwater Terminus"
+      }
+    ],
+    "castle": [
+      {
+        "poi_id": 159,
+        "boss": "Banished Knights",
+        "location": "Castle"
+      }
+    ],
+    "ruins": [
+      {
+        "poi_id": 99,
+        "value": "Ruins - Depraved Perfumer",
+        "location": "Northeast Stormhill"
+      },
+      {
+        "poi_id": 102,
+        "value": "Ruins - Ancient Heroes of Zamor",
+        "location": "Artist's Shack"
+      },
+      {
+        "poi_id": 104,
+        "value": "Ruins - Perfumer",
+        "location": "Northeast Mistwood"
+      },
+      {
+        "poi_id": 105,
+        "value": "Ruins - Perfumer",
+        "location": "West Mistwood"
+      }
+    ],
+    "forts": [],
+    "camps": [
+      {
+        "poi_id": 33,
+        "value": "Camp - Flame Chariots",
+        "location": "West of Warmaster's Shack"
+      }
+    ],
+    "great_churches": [
+      {
+        "poi_id": 100,
+        "value": "Great Church - Oracle Envoys",
+        "location": "Summonwater Approach"
+      },
+      {
+        "poi_id": 95,
+        "value": "Great Church - Fire Monk",
+        "location": "Stormhill North of Gate"
+      },
+      {
+        "poi_id": 36,
+        "value": "Great Church - Guardian Golem",
+        "location": "Below Summonwater Hawk"
+      },
+      {
+        "poi_id": 96,
+        "value": "Great Church - Oracle Envoys",
+        "location": "Gatefront"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 35,
+        "value": "Small Camp - Caravans and Nobles",
+        "location": "Northeast of Saintsbridge"
+      },
+      {
+        "poi_id": 34,
+        "value": "Small Camp - Caravans",
+        "location": "Above Stormhill Tunnel Entrance"
+      },
+      {
+        "poi_id": 30,
+        "value": "Small Camp - Caravans",
+        "location": "Lake"
+      }
+    ],
+    "townships": [
+      {
+        "poi_id": 31,
+        "value": "Township - Township",
+        "location": "Far Southwest"
+      }
+    ],
+    "night1": {
+      "circle_location": "Northwest Lake",
+      "boss": "Valiant Gargoyle",
+      "poi_id": 185
+    },
+    "night2": {
+      "circle_location": "Northeast Corner",
+      "boss": "Crucible Knight and Golden Hippopotamus",
+      "poi_id": 177
+    },
+    "extra_night_boss": "empty",
+    "special_events": [
+      {
+        "event": "Day 1 Balancers Raid",
+        "night": 1,
+        "location": null,
+        "poi_id": 214
+      }
+    ],
+    "spawn_points": [
+      {
+        "poi_id": 208,
+        "value": "Spawn Point",
+        "location": "Northeast of Saintsbridge"
+      }
+    ]
+  },
+  {
+    "layout_number": "1076",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Great Hollow",
+    "churches": [
+      {
+        "poi_id": 232,
+        "value": "Church - Great Hollow",
+        "location": "Southwest Great Hollow Minor Base"
+      },
+      {
+        "poi_id": 233,
+        "value": "Church - Great Hollow",
+        "location": "East Great Hollow Minor Base"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 244,
+        "value": "Sorcerer's Rise - Great Hollow",
+        "location": "West Great Hollow Minor Base"
+      }
+    ],
+    "evergaols": [],
+    "field_bosses": [
+      {
+        "poi_id": 224,
+        "boss": "Ancient Hero of Zamor",
+        "location": "North of Great Crystal"
+      },
+      {
+        "poi_id": 229,
+        "boss": "Night's Cavalry",
+        "location": "North of East Ruins Underground"
+      },
+      {
+        "poi_id": 227,
+        "boss": "Elder Lion",
+        "location": "South of Great Crystal"
+      },
+      {
+        "poi_id": 222,
+        "boss": "Black Knife Assassin",
+        "location": "South of West Tower"
+      },
+      {
+        "poi_id": 231,
+        "boss": "Golden Hippopotamus",
+        "location": "North of West Ruins"
+      },
+      {
+        "poi_id": 228,
+        "boss": "Leonine Misbegotten",
+        "location": "Under Crystal Bridge Near Center"
+      },
+      {
+        "poi_id": 221,
+        "boss": "Miranda Blossom",
+        "location": "Left of Great Crystal"
+      },
+      {
+        "poi_id": 226,
+        "boss": "Bell Bearing Hunter",
+        "location": "East of West Ruins"
+      },
+      {
+        "poi_id": 223,
+        "boss": "Ancestor Spirit",
+        "location": "Middle Right Underground"
+      },
+      {
+        "poi_id": 225,
+        "boss": "Erdtree Avatar",
+        "location": "East Edge Underground"
+      },
+      {
+        "poi_id": 230,
+        "boss": "Tree Sentinel",
+        "location": "Before Divine Tower Bridge"
+      },
+      {
+        "poi_id": 234,
+        "boss": "Ulcerated Tree Spirit",
+        "location": "Western Fort Sealed Boss"
+      }
+    ],
+    "castle": [],
+    "ruins": [
+      {
+        "poi_id": 217,
+        "value": "Ruins - Great Hollow (Magic)",
+        "location": "East Ruins"
+      },
+      {
+        "poi_id": 219,
+        "value": "Ruins - Great Hollow (Poison)",
+        "location": "West Ruins"
+      }
+    ],
+    "forts": [
+      {
+        "poi_id": 220,
+        "value": "Fort - Western Underground Fort (Fire)",
+        "location": "Western Fort Main"
+      },
+      {
+        "poi_id": 235,
+        "value": "Fort - Eastern Underground Fort (Holy)",
+        "location": "Eastern Fort Main"
+      }
+    ],
+    "camps": [],
+    "great_churches": [
+      {
+        "poi_id": 216,
+        "value": "Great Church - Great Hollow (Frost)",
+        "location": "South Great Church"
+      },
+      {
+        "poi_id": 218,
+        "value": "Great Church - Great Hollow (Lightning)",
+        "location": "North Great Church"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 236,
+        "value": "Small Camp - Caravans (Great Hollow)",
+        "location": "Northeast of Great Crystal"
+      }
+    ],
+    "townships": [],
+    "night1": {
+      "circle_location": "Great Hollow - Near Under Crystal Bridge Near Center",
+      "boss": "Wormface",
+      "poi_id": 240
+    },
+    "night2": {
+      "circle_location": "Great Hollow - Near North of Great Crystal",
+      "boss": "Draconic Tree Sentinel and Royal Cavalrymen",
+      "poi_id": 238
+    },
+    "extra_night_boss": "empty",
+    "special_events": [],
+    "spawn_points": [
+      {
+        "poi_id": 245,
+        "value": "Spawn Point",
+        "location": "Great Hollow - South Cuckoo Camp"
+      }
+    ]
+  },
+  {
+    "layout_number": "1077",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Great Hollow",
+    "churches": [
+      {
+        "poi_id": 244,
+        "value": "Church - Great Hollow",
+        "location": "West Great Hollow Minor Base"
+      },
+      {
+        "poi_id": 236,
+        "value": "Church - Great Hollow",
+        "location": "Northeast of Great Crystal"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 233,
+        "value": "Sorcerer's Rise - Great Hollow",
+        "location": "East Great Hollow Minor Base"
+      }
+    ],
+    "evergaols": [],
+    "field_bosses": [
+      {
+        "poi_id": 222,
+        "boss": "Grafted Scion",
+        "location": "South of West Tower"
+      },
+      {
+        "poi_id": 230,
+        "boss": "Golden Hippopotamus",
+        "location": "Before Divine Tower Bridge"
+      },
+      {
+        "poi_id": 223,
+        "boss": "Black Knife Assassin",
+        "location": "Middle Right Underground"
+      },
+      {
+        "poi_id": 224,
+        "boss": "Leonine Misbegotten",
+        "location": "North of Great Crystal"
+      },
+      {
+        "poi_id": 225,
+        "boss": "Red Wolf",
+        "location": "East Edge Underground"
+      },
+      {
+        "poi_id": 228,
+        "boss": "Miranda Blossom",
+        "location": "Under Crystal Bridge Near Center"
+      },
+      {
+        "poi_id": 221,
+        "boss": "Demi-Human Queen",
+        "location": "Left of Great Crystal"
+      },
+      {
+        "poi_id": 227,
+        "boss": "Bell Bearing Hunter",
+        "location": "South of Great Crystal"
+      },
+      {
+        "poi_id": 229,
+        "boss": "Tree Sentinel",
+        "location": "North of East Ruins Underground"
+      },
+      {
+        "poi_id": 231,
+        "boss": "Draconic Tree Sentinel",
+        "location": "North of West Ruins"
+      },
+      {
+        "poi_id": 226,
+        "boss": "Erdtree Avatar",
+        "location": "East of West Ruins"
+      },
+      {
+        "poi_id": 234,
+        "boss": "Royal Carian Knight",
+        "location": "Western Fort Sealed Boss"
+      }
+    ],
+    "castle": [],
+    "ruins": [
+      {
+        "poi_id": 217,
+        "value": "Ruins - Great Hollow (Sleep)",
+        "location": "East Ruins"
+      },
+      {
+        "poi_id": 219,
+        "value": "Ruins - Great Hollow (Blood)",
+        "location": "West Ruins"
+      }
+    ],
+    "forts": [
+      {
+        "poi_id": 220,
+        "value": "Fort - Western Underground Fort (Fire)",
+        "location": "Western Fort Main"
+      },
+      {
+        "poi_id": 235,
+        "value": "Fort - Eastern Underground Fort (Rot)",
+        "location": "Eastern Fort Main"
+      }
+    ],
+    "camps": [],
+    "great_churches": [
+      {
+        "poi_id": 216,
+        "value": "Great Church - Great Hollow (Frost)",
+        "location": "South Great Church"
+      },
+      {
+        "poi_id": 218,
+        "value": "Great Church - Great Hollow (Sleep)",
+        "location": "North Great Church"
+      }
+    ],
+    "caravans": [],
+    "townships": [],
+    "night1": {
+      "circle_location": "Great Hollow - Near Under Crystal Bridge Near Center",
+      "boss": "Battlefield Commander",
+      "poi_id": 240
+    },
+    "night2": {
+      "circle_location": "Great Hollow - Near North of Great Crystal",
+      "boss": "Crucible Knight and Golden Hippopotamus",
+      "poi_id": 238
+    },
+    "extra_night_boss": "empty",
+    "special_events": [],
+    "spawn_points": [
+      {
+        "poi_id": 241,
+        "value": "Spawn Point",
+        "location": "Great Hollow - North Waterfall"
+      }
+    ]
+  },
+  {
+    "layout_number": "1078",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Great Hollow",
+    "churches": [
+      {
+        "poi_id": 232,
+        "value": "Church - Great Hollow",
+        "location": "Southwest Great Hollow Minor Base"
+      },
+      {
+        "poi_id": 236,
+        "value": "Church - Great Hollow",
+        "location": "Northeast of Great Crystal"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 244,
+        "value": "Sorcerer's Rise - Great Hollow",
+        "location": "West Great Hollow Minor Base"
+      }
+    ],
+    "evergaols": [],
+    "field_bosses": [
+      {
+        "poi_id": 226,
+        "boss": "Golden Hippopotamus",
+        "location": "East of West Ruins"
+      },
+      {
+        "poi_id": 229,
+        "boss": "Elder Lion",
+        "location": "North of East Ruins Underground"
+      },
+      {
+        "poi_id": 231,
+        "boss": "Demi-Human Queen",
+        "location": "North of West Ruins"
+      },
+      {
+        "poi_id": 224,
+        "boss": "Ancient Hero of Zamor",
+        "location": "North of Great Crystal"
+      },
+      {
+        "poi_id": 222,
+        "boss": "Black Knife Assassin",
+        "location": "South of West Tower"
+      },
+      {
+        "poi_id": 221,
+        "boss": "Red Wolf",
+        "location": "Left of Great Crystal"
+      },
+      {
+        "poi_id": 223,
+        "boss": "Grafted Scion",
+        "location": "Middle Right Underground"
+      },
+      {
+        "poi_id": 228,
+        "boss": "Death Rite Bird",
+        "location": "Under Crystal Bridge Near Center"
+      },
+      {
+        "poi_id": 225,
+        "boss": "Erdtree Avatar",
+        "location": "East Edge Underground"
+      },
+      {
+        "poi_id": 230,
+        "boss": "Ancestor Spirit",
+        "location": "Before Divine Tower Bridge"
+      },
+      {
+        "poi_id": 227,
+        "boss": "Royal Carian Knight",
+        "location": "South of Great Crystal"
+      },
+      {
+        "poi_id": 234,
+        "boss": "Magma Wyrm",
+        "location": "Western Fort Sealed Boss"
+      }
+    ],
+    "castle": [],
+    "ruins": [
+      {
+        "poi_id": 217,
+        "value": "Ruins - Great Hollow (Sleep)",
+        "location": "East Ruins"
+      },
+      {
+        "poi_id": 219,
+        "value": "Ruins - Great Hollow (Blood)",
+        "location": "West Ruins"
+      }
+    ],
+    "forts": [
+      {
+        "poi_id": 220,
+        "value": "Fort - Western Underground Fort (Magic)",
+        "location": "Western Fort Main"
+      },
+      {
+        "poi_id": 235,
+        "value": "Fort - Eastern Underground Fort (Rot)",
+        "location": "Eastern Fort Main"
+      }
+    ],
+    "camps": [],
+    "great_churches": [
+      {
+        "poi_id": 216,
+        "value": "Great Church - Great Hollow (Holy)",
+        "location": "South Great Church"
+      },
+      {
+        "poi_id": 218,
+        "value": "Great Church - Great Hollow (Lightning)",
+        "location": "North Great Church"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 233,
+        "value": "Small Camp - Caravans (Great Hollow)",
+        "location": "East Great Hollow Minor Base"
+      }
+    ],
+    "townships": [],
+    "night1": {
+      "circle_location": "Great Hollow - Near Minor Base - Northeast of Great Crystal",
+      "boss": "Night's Cavalry Duo",
+      "poi_id": 237
+    },
+    "night2": {
+      "circle_location": "Great Hollow - Near North of Great Crystal",
+      "boss": "Godskin Duo",
+      "poi_id": 238
+    },
+    "extra_night_boss": "empty",
+    "special_events": [],
+    "spawn_points": [
+      {
+        "poi_id": 239,
+        "value": "Spawn Point",
+        "location": "Great Hollow - West Kaiden Ruins"
+      }
+    ]
+  },
+  {
+    "layout_number": "1079",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Great Hollow",
+    "churches": [
+      {
+        "poi_id": 236,
+        "value": "Church - Great Hollow",
+        "location": "Northeast of Great Crystal"
+      },
+      {
+        "poi_id": 232,
+        "value": "Church - Great Hollow",
+        "location": "Southwest Great Hollow Minor Base"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 244,
+        "value": "Sorcerer's Rise - Great Hollow",
+        "location": "West Great Hollow Minor Base"
+      }
+    ],
+    "evergaols": [],
+    "field_bosses": [
+      {
+        "poi_id": 223,
+        "boss": "Grafted Scion",
+        "location": "Middle Right Underground"
+      },
+      {
+        "poi_id": 225,
+        "boss": "Leonine Misbegotten",
+        "location": "East Edge Underground"
+      },
+      {
+        "poi_id": 231,
+        "boss": "Miranda Blossom",
+        "location": "North of West Ruins"
+      },
+      {
+        "poi_id": 226,
+        "boss": "Elder Lion",
+        "location": "East of West Ruins"
+      },
+      {
+        "poi_id": 224,
+        "boss": "Night's Cavalry",
+        "location": "North of Great Crystal"
+      },
+      {
+        "poi_id": 222,
+        "boss": "Ancient Hero of Zamor",
+        "location": "South of West Tower"
+      },
+      {
+        "poi_id": 229,
+        "boss": "Golden Hippopotamus",
+        "location": "North of East Ruins Underground"
+      },
+      {
+        "poi_id": 228,
+        "boss": "Royal Carian Knight",
+        "location": "Under Crystal Bridge Near Center"
+      },
+      {
+        "poi_id": 230,
+        "boss": "Ulcerated Tree Spirit",
+        "location": "Before Divine Tower Bridge"
+      },
+      {
+        "poi_id": 221,
+        "boss": "Erdtree Avatar",
+        "location": "Left of Great Crystal"
+      },
+      {
+        "poi_id": 227,
+        "boss": "Ancestor Spirit",
+        "location": "South of Great Crystal"
+      },
+      {
+        "poi_id": 234,
+        "boss": "Tree Sentinel",
+        "location": "Western Fort Sealed Boss"
+      }
+    ],
+    "castle": [],
+    "ruins": [
+      {
+        "poi_id": 217,
+        "value": "Ruins - Great Hollow (Magic)",
+        "location": "East Ruins"
+      },
+      {
+        "poi_id": 219,
+        "value": "Ruins - Great Hollow (Blood)",
+        "location": "West Ruins"
+      }
+    ],
+    "forts": [
+      {
+        "poi_id": 220,
+        "value": "Fort - Western Underground Fort (Fire)",
+        "location": "Western Fort Main"
+      },
+      {
+        "poi_id": 235,
+        "value": "Fort - Eastern Underground Fort (Rot)",
+        "location": "Eastern Fort Main"
+      }
+    ],
+    "camps": [],
+    "great_churches": [
+      {
+        "poi_id": 216,
+        "value": "Great Church - Great Hollow (Holy)",
+        "location": "South Great Church"
+      },
+      {
+        "poi_id": 218,
+        "value": "Great Church - Great Hollow (Sleep)",
+        "location": "North Great Church"
+      }
+    ],
+    "caravans": [],
+    "townships": [],
+    "night1": {
+      "circle_location": "Great Hollow - Near Under Crystal Bridge Near Center",
+      "boss": "Tibia Mariner",
+      "poi_id": 240
+    },
+    "night2": {
+      "circle_location": "Great Hollow - Near North of Great Crystal",
+      "boss": "Dragonkin Soldier",
+      "poi_id": 243
+    },
+    "extra_night_boss": "empty",
+    "special_events": [],
+    "spawn_points": [
+      {
+        "poi_id": 245,
+        "value": "Spawn Point",
+        "location": "Great Hollow - South Cuckoo Camp"
+      }
+    ]
+  },
+  {
+    "layout_number": "1080",
+    "nightlord": "Heolstor",
+    "shifting_earth": "Great Hollow",
+    "churches": [
+      {
+        "poi_id": 236,
+        "value": "Church - Great Hollow",
+        "location": "Northeast of Great Crystal"
+      },
+      {
+        "poi_id": 244,
+        "value": "Church - Great Hollow",
+        "location": "West Great Hollow Minor Base"
+      }
+    ],
+    "sorcerers_rises": [
+      {
+        "poi_id": 233,
+        "value": "Sorcerer's Rise - Great Hollow",
+        "location": "East Great Hollow Minor Base"
+      }
+    ],
+    "evergaols": [],
+    "field_bosses": [
+      {
+        "poi_id": 223,
+        "boss": "Red Wolf",
+        "location": "Middle Right Underground"
+      },
+      {
+        "poi_id": 224,
+        "boss": "Black Knife Assassin",
+        "location": "North of Great Crystal"
+      },
+      {
+        "poi_id": 228,
+        "boss": "Miranda Blossom",
+        "location": "Under Crystal Bridge Near Center"
+      },
+      {
+        "poi_id": 222,
+        "boss": "Golden Hippopotamus",
+        "location": "South of West Tower"
+      },
+      {
+        "poi_id": 225,
+        "boss": "Night's Cavalry",
+        "location": "East Edge Underground"
+      },
+      {
+        "poi_id": 230,
+        "boss": "Grafted Scion",
+        "location": "Before Divine Tower Bridge"
+      },
+      {
+        "poi_id": 221,
+        "boss": "Ancient Hero of Zamor",
+        "location": "Left of Great Crystal"
+      },
+      {
+        "poi_id": 229,
+        "boss": "Magma Wyrm",
+        "location": "North of East Ruins Underground"
+      },
+      {
+        "poi_id": 227,
+        "boss": "Draconic Tree Sentinel",
+        "location": "South of Great Crystal"
+      },
+      {
+        "poi_id": 231,
+        "boss": "Ulcerated Tree Spirit",
+        "location": "North of West Ruins"
+      },
+      {
+        "poi_id": 226,
+        "boss": "Tree Sentinel",
+        "location": "East of West Ruins"
+      },
+      {
+        "poi_id": 234,
+        "boss": "Erdtree Avatar",
+        "location": "Western Fort Sealed Boss"
+      }
+    ],
+    "castle": [],
+    "ruins": [
+      {
+        "poi_id": 217,
+        "value": "Ruins - Great Hollow (Magic)",
+        "location": "East Ruins"
+      },
+      {
+        "poi_id": 219,
+        "value": "Ruins - Great Hollow (Blood)",
+        "location": "West Ruins"
+      }
+    ],
+    "forts": [
+      {
+        "poi_id": 220,
+        "value": "Fort - Western Underground Fort (Magic)",
+        "location": "Western Fort Main"
+      },
+      {
+        "poi_id": 235,
+        "value": "Fort - Eastern Underground Fort (Holy)",
+        "location": "Eastern Fort Main"
+      }
+    ],
+    "camps": [],
+    "great_churches": [
+      {
+        "poi_id": 216,
+        "value": "Great Church - Great Hollow (Frost)",
+        "location": "South Great Church"
+      },
+      {
+        "poi_id": 218,
+        "value": "Great Church - Great Hollow (Sleep)",
+        "location": "North Great Church"
+      }
+    ],
+    "caravans": [
+      {
+        "poi_id": 232,
+        "value": "Small Camp - Caravans (Great Hollow)",
+        "location": "Southwest Great Hollow Minor Base"
+      }
+    ],
+    "townships": [],
+    "night1": {
+      "circle_location": "Great Hollow - Near East of West Ruins",
+      "boss": "Gaping Dragon",
+      "poi_id": 242
+    },
+    "night2": {
+      "circle_location": "Great Hollow - Near North of Great Crystal",
+      "boss": "Outland Commander",
+      "poi_id": 243
+    },
+    "extra_night_boss": "empty",
+    "special_events": [],
+    "spawn_points": [
+      {
+        "poi_id": 241,
+        "value": "Spawn Point",
+        "location": "Great Hollow - North Waterfall"
+      }
+    ]
   }
 ]

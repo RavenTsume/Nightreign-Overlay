@@ -2,8 +2,10 @@
  * seedMatch.js  (pure logic)
  *
  * Given what the scanner saw on each slot, find the seed whose layout fits best.
- * All 320 known layouts are unique and any two seeds on the same map differ in at least
- * 11 of 27 slots, so a few misreads don't change the winner.
+ * Limveld: all 440 layouts (320 base + 120 DLC) are unique and any two seeds on the same map differ in at
+ * least 10 of 27 slots, so a few misreads don't change the winner.
+ * Great Hollow: only 10 slots are visible on the map's top layer and 14 of its 80 layouts differ from another
+ * one only on the lower layer, so a scan there can end "not sure" and leave the last slots to the user.
  *
  * Scoring per slot:  exact match = 1 point,  same icon family but a different variant
  * (ruins vs ruins_fire) = PARTIAL points,  anything else = 0.
@@ -20,8 +22,11 @@ const familyOf = label => String(label).split('_')[0];
  * @param {{minExact?:number, minMargin?:number}} [opts]
  */
 function matchSeeds(detected, seeds, opts = {}) {
-  const { minExact = 14, minMargin = 3 } = opts;
   const ids = Object.keys(detected || {});
+  // defaults are for the 27 Limveld slots; a map with fewer slots (Great Hollow: 13, 10 visible) needs less
+  const few = Object.keys(seeds?.[0]?.slots || {}).length < 20;
+  // (on the Great Hollow two layouts can differ in a single element badge: margin 1 - PARTIAL)
+  const { minExact = few ? Math.ceil(ids.length * 0.7) : 14, minMargin = few ? 0.6 : 3 } = opts;
   const ranked = [];
   for (const seed of seeds) {
     let score = 0, exact = 0;

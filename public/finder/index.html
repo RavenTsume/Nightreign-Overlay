@@ -141,6 +141,13 @@
         cursor: pointer;
       }
 
+      /* Great Hollow sites on the lower map layer: the scan cannot see them, so they are marked for clicking by hand */
+      .slot-icon.lower-layer {
+        outline: 2px dashed rgba(150, 200, 255, 0.75);
+        outline-offset: 1px;
+        border-radius: 4px;
+      }
+
       .slot-icon img {
         display: block;
         width: 100%;
@@ -320,6 +327,15 @@
         <div class="section-spacing">
           <button id="resetButton" class="control-btn">Reset</button>
           <button id="sendButton" class="control-btn" disabled>Show Overlay</button>
+          <button
+            id="routesToggle"
+            class="control-btn"
+            type="button"
+            aria-pressed="true"
+            title="Show or hide the route suggestions beside the map"
+          >
+            Routes: on
+          </button>
         </div>
 
         <div class="section-spacing section-spacing--lg"><b>Overlay Options</b></div>

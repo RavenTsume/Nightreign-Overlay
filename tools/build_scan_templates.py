@@ -32,6 +32,14 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'public/assets/mapTypes/*.webp'))):
     maps[name] = {'w': MAP, 'h': MAP, 'lum': b64(im.tobytes())}
 
 out = os.path.join(ROOT, 'public/assets/data/scan_templates.json')
+# per-map icon art (Great Hollow) was cut from an in-game screenshot, not from buildingIcons: keep it as it is
+map_icons = {}
+if os.path.exists(out):
+    with open(out) as fh:
+        map_icons = json.load(fh).get('mapIcons', {})
+data = {'version': 1, 'iconSize': ICON, 'mapSize': MAP, 'icons': icons, 'maps': maps}
+if map_icons:
+    data['mapIcons'] = map_icons
 with open(out, 'w') as fh:
-    json.dump({'version': 1, 'iconSize': ICON, 'mapSize': MAP, 'icons': icons, 'maps': maps}, fh, separators=(',', ':'))
+    json.dump(data, fh, separators=(',', ':'))
 print(f'wrote {out}: {len(icons)} icons, {len(maps)} maps, {os.path.getsize(out)/1024:.0f} KB')

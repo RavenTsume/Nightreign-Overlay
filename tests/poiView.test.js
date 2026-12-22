@@ -55,7 +55,19 @@ const reset = () => Object.keys(store).forEach(k => delete store[k]);
   let passed = 0;
   const test = async (name, fn) => { reset(); await fn(); passed++; console.log('  ok  -', name); };
 
-  await test('every one of the 320 seeds draws labels with a marker on each POI', async () => {
+  await test('seed ids map to the right Nightlord and layout, also for DLC ids (1001-1200)', async () => {
+    const { resolveNightlordForSeedId, findSeed, loadSeedsForNightlord } = modules.data;
+    assert.deepStrictEqual(['001', '040', '041', '320', '1001', '1010', '1011', '1080', '1081', '1140', '1141', '1200'].map(resolveNightlordForSeedId),
+      ['Gladius', 'Gladius', 'Adel', 'Heolstor', 'Gladius', 'Gladius', 'Adel', 'Heolstor', 'Harmonia', 'Harmonia', 'Straghess', 'Straghess']);
+    for (const id of ['1001', '1005', '041', '1150']) {
+      const list = await loadSeedsForNightlord(resolveNightlordForSeedId(id));
+      assert.strictEqual(Number(findSeed(list, id).layout_number), Number(id), `layout ${id}`);
+    }
+    assert.strictEqual(findSeed(await loadSeedsForNightlord('Gladius'), '1011'), null, 'a DLC id of another Nightlord is not mistaken for a base layout');
+  });
+
+  await test('every one of the 520 seeds (Great Hollow included) draws labels with a marker on each POI', async () => {
+    assert.strictEqual(seeds.length, 520);
     const r = rig();
     for (const seed of seeds) {
       r.ctx.ops.length = 0;
